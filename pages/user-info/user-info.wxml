@@ -1,0 +1,150 @@
+<view class="container">
+  <!-- 加载状态 -->
+  <view class="loading-container" wx:if="{{loading}}">
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 用户信息内容 -->
+  <view class="content" wx:if="{{!loading}}">
+    <!-- 头像和基本信息 -->
+    <view class="profile-header">
+      <view class="avatar-section">
+        <image 
+          class="user-avatar" 
+          src="{{userExtendInfo.avatarUrl || 'https://mmbiz.qpic.cn/mmbiz_png/icTdbqWNOwNRna42FI242Lcia07jQodd2FXGIYQvPh7oxStGibgOEb7iJTlTaKiaEWU12G06KKoJDx6lYfkKNtA5Vg/0?wx_fmt=png'}}" 
+          mode="cover"
+        ></image>
+      </view>
+      <view class="basic-info">
+        <text class="username">{{profileData.nickname}}</text>
+        <view class="location" wx:if="{{userExtendInfo.city}}">
+          <text class="location-text">📍 {{userExtendInfo.province}} {{userExtendInfo.city}}</text>
+        </view>
+      </view>
+      <view class="edit-section">
+        <button class="edit-button" bindtap="editProfile">
+          <text class="edit-icon">✏️</text>
+        </button>
+      </view>
+    </view>
+
+    <!-- 基本信息卡片 -->
+    <view class="info-card">
+      <view class="card-header">
+        <text class="card-icon">👤</text>
+        <text class="card-title">基本信息</text>
+      </view>
+      <view class="card-content">
+        <view class="info-row">
+          <text class="info-label">年龄</text>
+          <text class="info-value">{{formatValue(profileData.age, '岁')}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">性别</text>
+          <text class="info-value">{{profileData.gender}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">身高</text>
+          <text class="info-value">{{formatValue(profileData.height, 'cm')}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">体重</text>
+          <text class="info-value">{{formatValue(profileData.weight, 'kg')}}</text>
+        </view>
+        <view class="info-row" wx:if="{{profileData.bmi}}">
+          <text class="info-label">BMI</text>
+          <text class="info-value">
+            {{profileData.bmi}} 
+            <text class="bmi-category">{{profileData.bmiCategory}}</text>
+          </text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 健康状况卡片 -->
+    <view class="info-card">
+      <view class="card-header">
+        <text class="card-icon">🏥</text>
+        <text class="card-title">健康状况</text>
+      </view>
+      <view class="card-content">
+        <view class="health-info">
+          <text class="health-desc">{{profileData.healthcondition}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 食物偏好卡片 -->
+    <view class="info-card">
+      <view class="card-header">
+        <text class="card-icon">🍽️</text>
+        <text class="card-title">食物偏好</text>
+      </view>
+      <view class="card-content">
+        <view class="preference-grid">
+          <view class="preference-item">
+            <text class="preference-icon">🌶️</text>
+            <view class="preference-content">
+              <text class="preference-label">辛辣偏好</text>
+              <text class="preference-value">{{profileData.spicefood}}</text>
+            </view>
+          </view>
+          
+          <view class="preference-item">
+            <text class="preference-icon">🍰</text>
+            <view class="preference-content">
+              <text class="preference-label">甜食偏好</text>
+              <text class="preference-value">{{profileData.sweetfood}}</text>
+            </view>
+          </view>
+          
+          <view class="preference-item">
+            <text class="preference-icon">🌡️</text>
+            <view class="preference-content">
+              <text class="preference-label">温度偏好</text>
+              <text class="preference-value">{{profileData.foodtemperature}}</text>
+            </view>
+          </view>
+          
+          <view class="preference-item">
+            <text class="preference-icon">🥗</text>
+            <view class="preference-content">
+              <text class="preference-label">荤素搭配</text>
+              <text class="preference-value">{{profileData.meatandvegetable}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 未完善提示 -->
+    <view class="incomplete-tip" wx:if="{{!userProfile}}">
+      <view class="tip-header">
+        <text class="tip-icon">⚠️</text>
+        <text class="tip-title">个人信息未完善</text>
+      </view>
+      <text class="tip-desc">完善个人信息后，将获得更准确的健康饮食建议</text>
+      <button class="complete-button" bindtap="editProfile">
+        立即完善
+      </button>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="action-buttons">
+      <button class="action-button" bindtap="editProfile">
+        <text class="action-icon">✏️</text>
+        <text class="action-text">编辑信息</text>
+      </button>
+      
+      <button class="action-button" bindtap="shareInfo">
+        <text class="action-icon">📤</text>
+        <text class="action-text">分享信息</text>
+      </button>
+      
+      <button class="action-button" bindtap="exportData">
+        <text class="action-icon">📊</text>
+        <text class="action-text">导出数据</text>
+      </button>
+    </view>
+  </view>
+</view>

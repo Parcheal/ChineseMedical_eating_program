@@ -1,0 +1,119 @@
+/* pages/settings/settings.wxss */
+
+.container {
+  min-height: 100vh;
+  background-color: #f5f7fa;
+}
+
+.header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 40rpx 30rpx 30rpx 30rpx;
+  color: white;
+}
+
+.title {
+  font-size: 36rpx;
+  font-weight: bold;
+}
+
+.content {
+  padding: 20rpx;
+}
+
+.section {
+  background-color: white;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 30rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.info-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f8f8f8;
+}
+
+.info-item:last-child {
+  border-bottom: none;
+}
+
+.setting-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25rpx 0;
+  border-bottom: 1rpx solid #f8f8f8;
+}
+
+.setting-item:last-child {
+  border-bottom: none;
+}
+
+.label {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.value {
+  font-size: 28rpx;
+  color: #333;
+}
+
+.value.success {
+  color: #52c41a;
+}
+
+.value.error {
+  color: #f5222d;
+}
+
+.actions {
+  margin-top: 40rpx;
+}
+
+.action-btn {
+  width: 100%;
+  margin-bottom: 20rpx;
+  border-radius: 20rpx;
+  font-size: 28rpx;
+  padding: 25rpx 0;
+}
+
+.action-btn.primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.action-btn.secondary {
+  background-color: #f8f9fa;
+  color: #666;
+  border: 1rpx solid #e9ecef;
+}
+
+.action-btn.danger {
+  background-color: #fff2f0;
+  color: #f5222d;
+  border: 1rpx solid #ffccc7;
+}
+
+.action-btn:active {
+  transform: translateY(2rpx);
+}
+
+/* 开关样式 */
+switch {
+  transform: scale(0.8);
+}
+

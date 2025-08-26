@@ -1,12 +1,22 @@
 {
   "pages": [
     "pages/index/index",
+    "pages/profile/profile",
+    "pages/profile-step2/profile-step2",
+    "pages/profile-step3/profile-step3",
+    "pages/user-info/user-info",
+    "pages/main/main",
+    "pages/chat/chat",
+    "pages/emotion-chat/emotion-chat",
+    "pages/health-qa/health-qa",
+    "pages/settings/settings",
     "pages/logs/logs"
   ],
   "window": {
-    "navigationBarTextStyle": "black",
-    "navigationBarTitleText": "Weixin",
-    "navigationBarBackgroundColor": "#ffffff"
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "智能诊疗助手",
+    "navigationBarBackgroundColor": "#667eea",
+    "backgroundColor": "#f8f9fa"
   },
   "style": "v2",
   "componentFramework": "glass-easel",
