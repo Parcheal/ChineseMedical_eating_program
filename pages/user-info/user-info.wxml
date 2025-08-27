@@ -1,0 +1,245 @@
+<view class="container">
+  <!-- 加载状态 -->
+  <view class="loading-container" wx:if="{{loading}}">
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 用户信息内容 -->
+  <view class="content" wx:if="{{!loading}}">
+    <!-- 模式切换按钮 -->
+    <view class="mode-switch">
+      <button class="switch-button {{displayMode === 'chart' ? 'active' : ''}}" bindtap="switchDisplayMode" data-mode="chart">
+        <text class="switch-icon">📊</text>
+        <text class="switch-text">健康分析</text>
+      </button>
+      <button class="switch-button {{displayMode === 'profile' ? 'active' : ''}}" bindtap="switchDisplayMode" data-mode="profile">
+        <text class="switch-icon">👤</text>
+        <text class="switch-text">个人信息</text>
+      </button>
+    </view>
+
+    <!-- 图表模式 -->
+    <view class="chart-mode" wx:if="{{displayMode === 'chart'}}">
+      <!-- 统计卡片 -->
+      <view class="stats-cards">
+        <view class="stat-card">
+          <text class="stat-icon">😊</text>
+          <text class="stat-value">{{stats.avgMoodScore}}</text>
+          <text class="stat-label">平均心情指数</text>
+        </view>
+        
+        <view class="stat-card">
+          <text class="stat-icon">🍎</text>
+          <text class="stat-value">{{stats.avgHealthScore}}</text>
+          <text class="stat-label">平均健康分数</text>
+        </view>
+        
+        <view class="stat-card">
+          <text class="stat-icon">📝</text>
+          <text class="stat-value">{{stats.totalRecords}}</text>
+          <text class="stat-label">总记录数</text>
+        </view>
+      </view>
+
+      <!-- 趋势描述 -->
+      <view class="trend-card">
+        <text class="trend-text">{{getTrendDescription()}}</text>
+      </view>
+
+      <!-- 简化的图表区域 -->
+      <view class="chart-container">
+        <view class="chart-header">
+          <text class="chart-title">情绪与饮食关系图</text>
+          <text class="chart-subtitle">最近30天数据</text>
+        </view>
+        
+        <!-- 图表加载状态 -->
+        <view class="chart-loading" wx:if="{{chartData.loading}}">
+          <text class="loading-text">加载图表数据...</text>
+        </view>
+        
+        <!-- 简化的图表显示 -->
+        <view class="simple-chart" wx:if="{{!chartData.loading}}">
+          <view class="chart-legend">
+            <view class="legend-item">
+              <view class="legend-color emotion-color"></view>
+              <text class="legend-text">情绪指数</text>
+            </view>
+            <view class="legend-item">
+              <view class="legend-color health-color"></view>
+              <text class="legend-text">健康分数</text>
+            </view>
+          </view>
+          
+          <!-- 数据点展示 -->
+          <view class="data-visualization">
+            <view class="vis-row" wx:for="{{chartData.dates.slice(-7)}}" wx:key="*this" wx:for-index="index">
+              <text class="date-label">{{item.slice(-5)}}</text>
+              <view class="data-bars">
+                <view class="bar emotion-bar" style="width: {{(chartData.emotions[index + chartData.emotions.length - 7] || 0) * 10}}%;"></view>
+                <view class="bar health-bar" style="width: {{(chartData.meals[index + chartData.meals.length - 7] || 0)}}%;"></view>
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <!-- 无数据提示 -->
+        <view class="no-data" wx:if="{{!chartData.loading && stats.totalRecords === 0}}">
+          <text class="no-data-icon">📊</text>
+          <text class="no-data-text">暂无数据</text>
+          <text class="no-data-desc">开始记录情绪和饮食，查看健康分析</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 个人信息模式 -->
+    <view class="profile-mode" wx:if="{{displayMode === 'profile'}}">
+    <!-- 头像和基本信息 -->
+    <view class="profile-header">
+      <view class="avatar-section">
+        <view class="avatar-wrapper" wx:if="{{userExtendInfo.avatarUrl}}">
+          <image 
+            class="user-avatar" 
+            src="{{userExtendInfo.avatarUrl}}" 
+            mode="cover"
+          ></image>
+        </view>
+        <view class="default-avatar-large" wx:else>
+          <text class="avatar-text-large">{{profileData.nickname ? profileData.nickname.charAt(0) : '用'}}</text>
+        </view>
+      </view>
+      <view class="basic-info">
+        <text class="username">{{profileData.nickname}}</text>
+        <view class="location" wx:if="{{userExtendInfo.city}}">
+          <text class="location-text">📍 {{userExtendInfo.province}} {{userExtendInfo.city}}</text>
+        </view>
+      </view>
+      <view class="edit-section">
+        <button class="edit-button" bindtap="editProfile">
+          <text class="edit-icon">✏️</text>
+        </button>
+      </view>
+    </view>
+
+    <!-- 基本信息卡片 -->
+    <view class="info-card">
+      <view class="card-header">
+        <text class="card-icon">👤</text>
+        <text class="card-title">基本信息</text>
+      </view>
+      <view class="card-content">
+        <view class="info-row">
+          <text class="info-label">年龄</text>
+          <text class="info-value">{{formatValue(profileData.age, '岁')}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">性别</text>
+          <text class="info-value">{{profileData.gender}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">身高</text>
+          <text class="info-value">{{formatValue(profileData.height, 'cm')}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">体重</text>
+          <text class="info-value">{{formatValue(profileData.weight, 'kg')}}</text>
+        </view>
+        <view class="info-row" wx:if="{{profileData.bmi}}">
+          <text class="info-label">BMI</text>
+          <text class="info-value">
+            {{profileData.bmi}} 
+            <text class="bmi-category">{{profileData.bmiCategory}}</text>
+          </text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 健康状况卡片 -->
+    <view class="info-card">
+      <view class="card-header">
+        <text class="card-icon">🏥</text>
+        <text class="card-title">健康状况</text>
+      </view>
+      <view class="card-content">
+        <view class="health-info">
+          <text class="health-desc">{{profileData.healthcondition}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 食物偏好卡片 -->
+    <view class="info-card">
+      <view class="card-header">
+        <text class="card-icon">🍽️</text>
+        <text class="card-title">食物偏好</text>
+      </view>
+      <view class="card-content">
+        <view class="preference-grid">
+          <view class="preference-item">
+            <text class="preference-icon">🌶️</text>
+            <view class="preference-content">
+              <text class="preference-label">辛辣偏好</text>
+              <text class="preference-value">{{profileData.spicefood}}</text>
+            </view>
+          </view>
+          
+          <view class="preference-item">
+            <text class="preference-icon">🍰</text>
+            <view class="preference-content">
+              <text class="preference-label">甜食偏好</text>
+              <text class="preference-value">{{profileData.sweetfood}}</text>
+            </view>
+          </view>
+          
+          <view class="preference-item">
+            <text class="preference-icon">🌡️</text>
+            <view class="preference-content">
+              <text class="preference-label">温度偏好</text>
+              <text class="preference-value">{{profileData.foodtemperature}}</text>
+            </view>
+          </view>
+          
+          <view class="preference-item">
+            <text class="preference-icon">🥗</text>
+            <view class="preference-content">
+              <text class="preference-label">荤素搭配</text>
+              <text class="preference-value">{{profileData.meatandvegetable}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 未完善提示 -->
+    <view class="incomplete-tip" wx:if="{{!userProfile}}">
+      <view class="tip-header">
+        <text class="tip-icon">⚠️</text>
+        <text class="tip-title">个人信息未完善</text>
+      </view>
+      <text class="tip-desc">完善个人信息后，将获得更准确的健康饮食建议</text>
+      <button class="complete-button" bindtap="editProfile">
+        立即完善
+      </button>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="action-buttons">
+      <button class="action-button" bindtap="editProfile">
+        <text class="action-icon">✏️</text>
+        <text class="action-text">编辑信息</text>
+      </button>
+      
+      <button class="action-button" bindtap="shareInfo">
+        <text class="action-icon">📤</text>
+        <text class="action-text">分享信息</text>
+      </button>
+      
+      <button class="action-button" bindtap="exportData">
+        <text class="action-icon">📊</text>
+        <text class="action-text">导出数据</text>
+      </button>
+    </view>
+    </view>
+    <!-- 个人信息模式结束 -->
+  </view>
+</view>

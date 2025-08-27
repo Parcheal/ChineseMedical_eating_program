@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "健康问答助手",
+  "navigationBarBackgroundColor": "#52c41a",
+  "navigationBarTextStyle": "white",
+  "backgroundColor": "#f8f9fa",
+  "enablePullDownRefresh": false,
+  "disableScroll": false
+}

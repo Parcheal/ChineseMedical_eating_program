@@ -1,0 +1,59 @@
+<!-- 登录页面 - 按摹客CC精确设计实现 -->
+<view class="login-page">
+  <!-- 自定义导航栏 -->
+  <view class="custom-navbar">
+    <view class="navbar-title">心味斋</view>
+    <view class="navbar-actions">
+      <view class="action-dot"></view>
+      <view class="action-circle"></view>
+    </view>
+  </view>
+
+  <!-- 主要内容区域 -->
+  <view class="login-content">
+    <!-- 主标题 -->
+    <view class="main-title">登录</view>
+    
+    <!-- 副标题 -->
+    <view class="subtitle">心味斋: 你正念饮食的平静伙伴</view>
+
+    <!-- 登录表单 -->
+    <form class="login-form" bindsubmit="onFormSubmit" report-submit="true">
+      <!-- 用户名输入框 -->
+      <view class="input-field">
+        <input 
+          class="input-box" 
+          placeholder="用户名" 
+          placeholder-style="color:#999999" 
+          confirm-type="next" 
+          value="{{username}}" 
+          bindinput="onUsernameInput" 
+        />
+      </view>
+
+      <!-- 密码输入框 -->
+      <view class="input-field">
+        <input 
+          class="input-box" 
+          placeholder="输入密码" 
+          placeholder-style="color:#999999" 
+          password="true" 
+          confirm-type="done" 
+          value="{{password}}" 
+          bindinput="onPasswordInput" 
+        />
+      </view>
+
+      <!-- 登录按钮 -->
+      <button class="login-btn" form-type="submit" loading="{{isSubmitting}}">
+        确认登录
+      </button>
+    </form>
+
+    <!-- 底部链接 -->
+    <view class="bottom-link">
+      <text class="link-text" bindtap="goRegister">还没有账号？去注册</text>
+    </view>
+  </view>
+</view>
+

@@ -1,0 +1,55 @@
+<view class="container">
+  <view class="title">智能诊疗助手</view>
+  <view class="subtitle">AI驱动的健康管理平台</view>
+
+  <view class="welcome-info">
+    <text class="welcome-text">欢迎使用智能诊疗助手</text>
+    <text class="welcome-desc">通过微信授权登录，开启您的健康管理之旅</text>
+  </view>
+
+  <view class="user-info-section" wx:if="{{hasUserInfo}}">
+    <view class="avatar-wrap">
+      <image class="user-avatar" src="{{userInfo.avatarUrl}}" mode="cover"></image>
+    </view>
+    <view class="user-detail">
+      <text class="user-name">{{userInfo.nickName}}</text>
+      <text class="user-location">{{userInfo.province}} {{userInfo.city}}</text>
+    </view>
+  </view>
+
+  <view class="auth-buttons">
+    <!-- 新版API授权按钮 -->
+    <button 
+      class="auth-button" 
+      wx:if="{{canIUseGetUserProfile}}"
+      bindtap="getUserProfile"
+      disabled="{{isProcessing}}"
+    >
+      <view class="button-content">
+        <text class="button-icon">{{isProcessing ? '⏳' : '🔐'}}</text>
+        <text class="button-text">{{isProcessing ? '处理中...' : '微信授权登录'}}</text>
+      </view>
+    </button>
+
+    <!-- 兼容旧版API -->
+    <button 
+      class="auth-button" 
+      wx:else
+      open-type="getUserInfo" 
+      bindgetuserinfo="bindGetUserInfo"
+      disabled="{{isProcessing}}"
+    >
+      <view class="button-content">
+        <text class="button-icon">{{isProcessing ? '⏳' : '🔐'}}</text>
+        <text class="button-text">{{isProcessing ? '处理中...' : '微信授权登录'}}</text>
+      </view>
+    </button>
+  </view>
+
+  <view class="tips">
+    <text class="tip-text">✨ 首次使用需要完善个人信息</text>
+    <text class="tip-text">📸 支持拍照记录饮食健康</text>
+    <text class="tip-text">🤖 AI智能分析健康状况</text>
+  </view>
+
+</view>

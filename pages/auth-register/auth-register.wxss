@@ -1,0 +1,173 @@
+/* 注册页面样式 - 严格按照摹客CC设计数据实现 */
+
+/* 页面容器 */
+.register-page {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #F4F1E9;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 自定义导航栏 */
+.custom-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  height: 176rpx; /* 包含状态栏高度 */
+  background-color: #083A2A;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 24rpx;
+  position: relative;
+}
+
+.navbar-title {
+  font-family: 'SiYuanHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 36rpx; /* 18px * 2 */
+  font-weight: bold;
+  line-height: 40rpx; /* 20px * 2 */
+  letter-spacing: 6rpx; /* 3px * 2 */
+  color: #FFFFFF;
+  text-align: center;
+}
+
+.navbar-actions {
+  position: absolute;
+  right: 24rpx;
+  top: 44rpx;
+  height: 56rpx;
+  padding: 0 16rpx;
+  border-radius: 28rpx;
+  background: rgba(255, 255, 255, 0.18);
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.action-dot {
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: 50%;
+  background: #FFFFFF;
+}
+
+.action-circle {
+  width: 28rpx;
+  height: 28rpx;
+  border-radius: 50%;
+  border: 4rpx solid #FFFFFF;
+}
+
+/* 主要内容区域 */
+.register-content {
+  flex: 1;
+  padding: 0;
+  position: relative;
+}
+
+/* 主标题 "注册" */
+.main-title {
+  position: absolute;
+  left: 148rpx; /* 74px * 2 */
+  top: 100rpx;
+  font-family: 'SiYuanHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 44rpx; /* 22px * 2 */
+  font-weight: bold;
+  letter-spacing: 4rpx; /* 2px * 2 */
+  color: #333333;
+  text-align: left;
+}
+
+/* 副标题 */
+.subtitle {
+  position: absolute;
+  left: 148rpx; /* 74px * 2 */
+  top: 174rpx; /* 主标题下方约32rpx */
+  font-family: 'SiYuanSong', -apple-system, BlinkMacSystemFont, 'Segoe UI', serif;
+  font-size: 28rpx; /* 14px * 2 */
+  font-weight: normal;
+  line-height: 40rpx; /* 20px * 2 */
+  letter-spacing: 2rpx; /* 1px * 2 */
+  color: #776B6B;
+  text-align: left;
+}
+
+/* 注册表单 */
+.register-form {
+  margin-top: 274rpx; /* 距离副标题下方60rpx */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 输入框容器 */
+.input-field {
+  width: 482rpx; /* 241px * 2 */
+  height: 74rpx; /* 37px * 2 */
+  margin-bottom: 32rpx;
+}
+
+.input-field:first-child {
+  margin-bottom: 32rpx;
+}
+
+/* 输入框样式 */
+.input-box {
+  width: 100%;
+  height: 100%;
+  background-color: #FFFFFF;
+  border-radius: 10rpx; /* 5px * 2 */
+  border: none;
+  box-shadow: 0 6rpx 12rpx 0 rgba(0, 0, 0, 0.15);
+  padding: 0 24rpx;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 28rpx;
+  color: #333333;
+}
+
+.input-box::placeholder {
+  color: #999999;
+}
+
+/* 注册按钮 */
+.register-btn {
+  width: 488rpx; /* 244px * 2 */
+  height: 96rpx; /* 48px * 2 */
+  background-color: #083A2A;
+  border-radius: 8rpx; /* 4px * 2 */
+  border: none;
+  margin-top: 28rpx; /* 与最后一个输入框的间距 */
+  
+  font-family: 'SiYuanSong', -apple-system, BlinkMacSystemFont, 'Segoe UI', serif;
+  font-size: 40rpx; /* 20px * 2 */
+  font-weight: normal;
+  letter-spacing: 4rpx; /* 2px * 2 */
+  color: #FFFFFF;
+  text-align: center;
+  
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.register-btn::after {
+  border: none;
+}
+
+/* 底部链接 */
+.bottom-link {
+  text-align: center;
+  margin-top: 64rpx; /* 距离按钮下方64rpx */
+}
+
+.link-text {
+  font-family: 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 28rpx; /* 14px * 2 */
+  font-weight: normal;
+  letter-spacing: 2rpx; /* 1px * 2 */
+  color: rgba(51, 51, 51, 0.9);
+  text-align: center;
+}

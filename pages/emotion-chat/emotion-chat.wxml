@@ -1,0 +1,134 @@
+<!--pages/emotion-chat/emotion-chat.wxml-->
+<view class="emotion-chat-container">
+  <!-- 页面头部 -->
+  <view class="chat-header">
+    <view class="header-left" bindtap="goBack">
+      <text class="icon-back">←</text>
+      <text class="back-text">返回</text>
+    </view>
+    <view class="header-title">情绪健康助手</view>
+    <view class="header-right" bindtap="clearChat">
+      <text class="clear-text">清空</text>
+    </view>
+  </view>
+
+  <!-- 消息列表 -->
+  <scroll-view 
+    class="message-list" 
+    scroll-y="true" 
+    scroll-top="{{scrollTop}}" 
+    scroll-with-animation="true"
+  >
+    <view class="messages-container">
+      <view wx:for="{{messages}}" wx:key="id" class="message-item {{item.type}}">
+        
+        <!-- 用户消息 -->
+        <view wx:if="{{item.type === 'user'}}" class="user-message">
+          <view class="message-content">
+            <text>{{item.content}}</text>
+          </view>
+          <view class="message-time">{{item.time}}</view>
+        </view>
+
+        <!-- AI消息 -->
+        <view wx:elif="{{item.type === 'assistant'}}" class="assistant-message">
+          <view class="assistant-avatar">🧠</view>
+          <view class="message-content-wrapper">
+            <!-- 如果有图片，显示图片 -->
+            <view wx:if="{{item.showImage && item.imageUrl}}" class="message-image">
+              <image 
+                src="{{item.imageUrl}}" 
+                mode="aspectFit" 
+                bindtap="previewImage"
+                class="meal-image"
+              />
+              <text class="image-caption">您的饮食照片</text>
+            </view>
+            
+            <view class="message-content">
+              <text class="message-text">{{item.content}}</text>
+            </view>
+            
+            <!-- 如果有情绪分析结果，显示额外信息 -->
+            <view wx:if="{{item.analysisResult && item.analysisResult.is_emotion_related}}" class="emotion-analysis-card">
+              <view class="analysis-header">
+                <text class="analysis-icon">💙</text>
+                <text class="analysis-title">情绪状态分析</text>
+              </view>
+              <view class="emotion-state">
+                <text class="state-label">当前状态：</text>
+                <text class="state-value {{item.analysisResult.emotion_state}}">
+                  {{item.analysisResult.emotion_state === 'stressed' ? '压力状态' : 
+                    item.analysisResult.emotion_state === 'anxious' ? '焦虑状态' :
+                    item.analysisResult.emotion_state === 'sad' ? '情绪低落' :
+                    item.analysisResult.emotion_state === 'happy' ? '心情愉快' : '情绪正常'}}
+                </text>
+              </view>
+            </view>
+            
+            <view class="message-time">{{item.time}}</view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 加载状态 -->
+      <view wx:if="{{isLoading}}" class="loading-message">
+        <view class="assistant-avatar">🧠</view>
+        <view class="loading-content">
+          <view class="loading-dots">
+            <text class="dot">●</text>
+            <text class="dot">●</text>
+            <text class="dot">●</text>
+          </view>
+          <text class="loading-text">正在分析您的情绪状态...</text>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 快捷回复 -->
+  <view wx:if="{{showQuickReplies}}" class="quick-replies">
+    <view class="quick-replies-title">快速回复：</view>
+    <view class="quick-replies-list">
+      <view 
+        wx:for="{{quickReplies}}" 
+        wx:key="index" 
+        class="quick-reply-item"
+        data-text="{{item}}"
+        bindtap="quickReply"
+      >
+        {{item}}
+      </view>
+    </view>
+  </view>
+
+  <!-- 输入区域 -->
+  <view class="input-area">
+    <view class="input-container">
+      <input 
+        class="message-input" 
+        value="{{inputText}}"
+        placeholder="请告诉我您的感受..." 
+        bindinput="handleInput"
+        confirm-type="send"
+        bindconfirm="sendMessage"
+        disabled="{{isLoading}}"
+      />
+      <button 
+        class="send-button {{inputText.length > 0 ? 'active' : ''}}" 
+        bindtap="sendMessage"
+        disabled="{{isLoading || inputText.length === 0}}"
+      >
+        发送
+      </button>
+    </view>
+  </view>
+
+  <!-- 温馨提示 -->
+  <view class="tips-section">
+    <view class="tips-content">
+      <text class="tips-icon">💡</text>
+      <text class="tips-text">我是您的情绪健康助手，会为您提供温暖的关怀和专业的建议</text>
+    </view>
+  </view>
+</view>

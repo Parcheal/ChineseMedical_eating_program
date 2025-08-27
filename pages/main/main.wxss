@@ -1,0 +1,435 @@
+/* pages/main/main.wxss */
+.container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 40rpx 30rpx;
+  box-sizing: border-box;
+}
+
+/* 顶部用户信息 */
+.header {
+  margin-bottom: 40rpx;
+  background: rgba(255, 255, 255, 0.15);
+  padding: 30rpx;
+  border-radius: 20rpx;
+  backdrop-filter: blur(10rpx);
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.avatar-container {
+  margin-right: 24rpx;
+}
+
+.avatar-wrapper {
+  width: 80rpx;
+  height: 80rpx;
+}
+
+.user-avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  border: 3rpx solid rgba(255, 255, 255, 0.3);
+}
+
+.default-avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  border: 3rpx solid rgba(255, 255, 255, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatar-text {
+  color: #ffffff;
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+.user-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.welcome-text {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: white;
+  margin-bottom: 8rpx;
+}
+
+.subtitle {
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+
+
+/* 功能按钮区域 */
+.function-section {
+  margin-bottom: 40rpx;
+  display: flex;
+  gap: 20rpx;
+}
+
+.function-button {
+  flex: 1;
+  border: none;
+  border-radius: 20rpx;
+  padding: 0;
+  overflow: hidden;
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease;
+}
+
+.function-button:active {
+  transform: scale(0.98);
+}
+
+.function-button[disabled] {
+  opacity: 0.7;
+  transform: none;
+}
+
+.function-button.primary {
+  background: rgba(255, 255, 255, 0.95);
+}
+
+.function-button.secondary {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+}
+
+.button-content {
+  padding: 40rpx 20rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.function-button.primary .button-content {
+  color: #333;
+}
+
+.function-button.secondary .button-content {
+  color: white;
+}
+
+.button-icon {
+  font-size: 60rpx;
+  margin-bottom: 16rpx;
+}
+
+.button-text {
+  font-size: 30rpx;
+  font-weight: 600;
+  margin-bottom: 8rpx;
+}
+
+.button-desc {
+  font-size: 24rpx;
+  opacity: 0.8;
+  text-align: center;
+}
+
+/* 记录列表区域 */
+.records-section {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20rpx;
+  overflow: hidden;
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.1);
+  margin-bottom: 40rpx;
+}
+
+.section-header {
+  padding: 30rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.record-count {
+  font-size: 26rpx;
+  color: #999;
+}
+
+/* 加载状态 */
+.loading {
+  padding: 80rpx;
+  text-align: center;
+}
+
+.loading-text {
+  font-size: 28rpx;
+  color: #999;
+}
+
+/* 记录列表 */
+.records-list {
+  max-height: 800rpx;
+  overflow-y: auto;
+}
+
+.record-item {
+  display: flex;
+  padding: 30rpx;
+  border-bottom: 1rpx solid #f8f9fa;
+}
+
+.record-item:last-child {
+  border-bottom: none;
+}
+
+.record-image-container {
+  margin-right: 24rpx;
+  flex-shrink: 0;
+}
+
+.record-image {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 16rpx;
+  background: #f8f9fa;
+}
+
+.record-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.record-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12rpx;
+}
+
+.record-time {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.record-calories {
+  font-size: 26rpx;
+  color: #667eea;
+  font-weight: 600;
+}
+
+.record-analysis {
+  font-size: 28rpx;
+  color: #333;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+/* 空状态 */
+.empty-state {
+  padding: 100rpx 40rpx;
+  text-align: center;
+}
+
+.empty-icon {
+  display: block;
+  font-size: 80rpx;
+  margin-bottom: 30rpx;
+}
+
+.empty-text {
+  display: block;
+  font-size: 32rpx;
+  color: #666;
+  margin-bottom: 16rpx;
+}
+
+.empty-desc {
+  display: block;
+  font-size: 26rpx;
+  color: #999;
+  line-height: 1.4;
+}
+
+/* 图片预览模态框 */
+.image-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.modal-content {
+  position: relative;
+  width: 80%;
+  max-width: 600rpx;
+  background: white;
+  border-radius: 20rpx;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.preview-image {
+  width: 100%;
+  height: 600rpx;
+  background: #f8f9fa;
+}
+
+.modal-buttons {
+  display: flex;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.modal-button {
+  flex: 1;
+  height: 100rpx;
+  border: none;
+  background: white;
+  font-size: 32rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-button.cancel {
+  color: #666;
+  border-right: 1rpx solid #f0f0f0;
+}
+
+.modal-button.confirm {
+  color: #667eea;
+  font-weight: 600;
+}
+
+.modal-button:active {
+  background: #f8f9fa;
+}
+
+/* 响应式优化 */
+@media screen and (max-width: 750rpx) {
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20rpx;
+  }
+  
+  .action-buttons {
+    align-self: flex-end;
+  }
+  
+  .record-item {
+    flex-direction: column;
+  }
+  
+  .record-image-container {
+    margin-right: 0;
+    margin-bottom: 20rpx;
+    align-self: center;
+  }
+}
+
+/* 健康问答助手区域 */
+.health-qa-section {
+  background: linear-gradient(135deg, #52c41a 0%, #73d13d 100%);
+  border-radius: 20rpx;
+  padding: 40rpx 30rpx;
+  margin-bottom: 40rpx;
+  box-shadow: 0 8rpx 32rpx rgba(82, 196, 26, 0.2);
+}
+
+.qa-header {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 20rpx;
+}
+
+.qa-icon {
+  font-size: 32rpx;
+}
+
+.qa-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.qa-description {
+  margin-bottom: 30rpx;
+}
+
+.qa-desc {
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.qa-chat-button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 30rpx;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1rpx solid rgba(255, 255, 255, 0.3);
+  border-radius: 15rpx;
+  border: none;
+  margin-bottom: 20rpx;
+  backdrop-filter: blur(10rpx);
+}
+
+.chat-input-text {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 28rpx;
+}
+
+.send-icon {
+  color: #ffffff;
+  font-size: 26rpx;
+  font-weight: 500;
+}
+
+.clear-chat-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16rpx;
+  background: transparent;
+  border: none;
+  border-radius: 12rpx;
+}
+
+.clear-text {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 24rpx;
+}

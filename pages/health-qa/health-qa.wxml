@@ -1,0 +1,126 @@
+<!--pages/health-qa/health-qa.wxml-->
+<view class="container">
+  
+  <!-- 功能区域 -->
+  <view class="function-area">
+    
+    <!-- 饮食记录同步开关 -->
+    <view class="sync-section">
+      <view class="sync-header">
+        <text class="sync-title">🍽️ 同步饮食记录</text>
+        <switch 
+          checked="{{syncDietRecords}}" 
+          bindchange="onSyncToggle"
+          color="#52c41a"
+          disabled="{{!hasHealthRecords}}"
+        />
+      </view>
+      
+      <view class="sync-info">
+        <text class="sync-desc" wx:if="{{hasHealthRecords}}">
+          已找到 {{recordCount}} 条饮食分析记录，开启后AI会结合您的饮食习惯提供个性化建议
+        </text>
+        <text class="sync-desc no-records" wx:else>
+          暂无饮食记录，请先进行健康打卡
+        </text>
+      </view>
+      
+      <!-- 查看记录按钮 -->
+      <view class="view-records" wx:if="{{hasHealthRecords}}" bindtap="onViewRecords">
+        <text class="view-records-text">查看我的饮食记录 →</text>
+      </view>
+    </view>
+
+    <!-- 同步提示 -->
+    <view class="sync-tip" wx:if="{{showSyncTip && hasHealthRecords}}">
+      <view class="sync-tip-content">
+        <text class="tip-icon">💡</text>
+        <text class="tip-text">开启"同步饮食记录"获得更精准的个性化养生建议</text>
+        <text class="tip-close" bindtap="onCloseSyncTip">×</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 聊天区域 -->
+  <view class="chat-container">
+    <scroll-view 
+      class="chat-messages" 
+      scroll-y 
+      scroll-top="{{scrollTop}}"
+      scroll-with-animation
+    >
+      <view class="message-list">
+        <block wx:for="{{messages}}" wx:key="id">
+          <view class="message-item {{item.role}}">
+            
+            <!-- AI助手消息 -->
+            <view class="message-wrapper" wx:if="{{item.role === 'assistant'}}">
+              <view class="avatar assistant-avatar">
+                <text class="avatar-icon">🤖</text>
+              </view>
+              <view class="message-content">
+                <view class="message-bubble assistant-bubble">
+                  <text class="message-text" wx:if="{{!item.isLoading}}">{{item.content}}</text>
+                  <view class="loading-dots" wx:if="{{item.isLoading}}">
+                    <text class="loading-text">{{item.content}}</text>
+                    <view class="dots">
+                      <text class="dot">.</text>
+                      <text class="dot">.</text>
+                      <text class="dot">.</text>
+                    </view>
+                  </view>
+                </view>
+                <text class="message-time">{{item.timestamp}}</text>
+              </view>
+            </view>
+
+            <!-- 用户消息 -->
+            <view class="message-wrapper user-wrapper" wx:if="{{item.role === 'user'}}">
+              <view class="message-content user-content">
+                <view class="message-bubble user-bubble">
+                  <text class="message-text">{{item.content}}</text>
+                </view>
+                <text class="message-time user-time">{{item.timestamp}}</text>
+              </view>
+              <view class="avatar user-avatar">
+                <text class="avatar-icon">👤</text>
+              </view>
+            </view>
+
+          </view>
+        </block>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 输入区域 -->
+  <view class="input-area">
+    <view class="input-container">
+      <input 
+        class="message-input" 
+        placeholder="请输入您的健康问题..."
+        value="{{inputMessage}}"
+        bindinput="onInputChange"
+        confirm-type="send"
+        bindconfirm="onSendMessage"
+        disabled="{{isTyping}}"
+      />
+      <button 
+        class="send-button {{inputMessage.length > 0 && !isTyping ? 'active' : 'disabled'}}" 
+        bindtap="onSendMessage"
+        disabled="{{isTyping || inputMessage.length === 0}}"
+      >
+        <text class="send-text" wx:if="{{!isTyping}}">发送</text>
+        <text class="send-text" wx:else>...</text>
+      </button>
+    </view>
+    
+    <!-- 功能按钮 -->
+    <view class="function-buttons">
+      <button class="function-btn clear-btn" bindtap="onClearChat" size="mini">
+        清空对话
+      </button>
+    </view>
+  </view>
+
+</view>

@@ -1,0 +1,584 @@
+{
+  "ForumPost": {
+    "likeCount": {
+      "type": "Number"
+    },
+    "category": {
+      "type": "String"
+    },
+    "updatedAt": {
+      "type": "Date"
+    },
+    "content": {
+      "type": "String"
+    },
+    "images": {
+      "type": "Array"
+    },
+    "objectId": {
+      "type": "String"
+    },
+    "createdAt": {
+      "type": "Date"
+    },
+    "author": {
+      "type": "Pointer",
+      "className": "UserProfile"
+    },
+    "commentCount": {
+      "type": "Number"
+    }
+  },
+  "_FriendshipRequest": {
+    "updatedAt": {
+      "type": "Date"
+    },
+    "objectId": {
+      "type": "String"
+    },
+    "createdAt": {
+      "type": "Date"
+    },
+    "status": {
+      "type": "String"
+    },
+    "friend": {
+      "type": "Pointer",
+      "className": "_User"
+    },
+    "user": {
+      "type": "Pointer",
+      "className": "_User"
+    }
+  },
+  "_File": {
+    "mime_type": {
+      "type": "String"
+    },
+    "updatedAt": {
+      "type": "Date"
+    },
+    "key": {
+      "type": "String"
+    },
+    "name": {
+      "type": "String"
+    },
+    "objectId": {
+      "type": "String"
+    },
+    "createdAt": {
+      "type": "Date"
+    },
+    "url": {
+      "type": "String"
+    },
+    "provider": {
+      "type": "String"
+    },
+    "metaData": {
+      "type": "Object"
+    },
+    "bucket": {
+      "type": "String"
+    }
+  },
+  "_User": {
+    "salt": {
+      "type": "String"
+    },
+    "email": {
+      "type": "String",
+      "user_private": true
+    },
+    "sessionToken": {
+      "type": "String"
+    },
+    "updatedAt": {
+      "type": "Date"
+    },
+    "password": {
+      "type": "String"
+    },
+    "objectId": {
+      "type": "String"
+    },
+    "nickname": {
+      "type": "String"
+    },
+    "city": {
+      "type": "String"
+    },
+    "username": {
+      "type": "String"
+    },
+    "shortId": {
+      "type": "String"
+    },
+    "createdAt": {
+      "type": "Date"
+    },
+    "emailVerified": {
+      "type": "Boolean",
+      "user_private": true
+    },
+    "nickName": {
+      "type": "String"
+    },
+    "openid": {
+      "type": "String"
+    },
+    "mobilePhoneNumber": {
+      "type": "String",
+      "user_private": true
+    },
+    "avatar": {
+      "type": "String"
+    },
+    "gender": {
+      "type": "Number"
+    },
+    "province": {
+      "type": "String"
+    },
+    "avatarUrl": {
+      "type": "String"
+    },
+    "country": {
+      "type": "String"
+    },
+    "authData": {
+      "type": "Object",
+      "user_private": true
+    },
+    "mobilePhoneVerified": {
+      "type": "Boolean",
+      "user_private": true
+    }
+  },
+  "HealthCheckin": {
+    "updatedAt": {
+      "type": "Date"
+    },
+    "healthScore": {
+      "auto_increment": false,
+      "hidden": false,
+      "read_only": false,
+      "required": false,
+      "type": "Number"
+    },
+    "objectId": {
+      "type": "String"
+    },
+    "createdAt": {
+      "type": "Date"
+    },
+    "persionalizedAdvice": {
+      "hidden": false,
+      "read_only": false,
+      "required": false,
+      "type": "String"
+    },
+    "nextmealAdvice": {
+      "hidden": false,
+      "read_only": false,
+      "required": false,
+      "type": "String"
+    },
+    "canCheckin": {
+      "hidden": false,
+      "read_only": false,
+      "required": false,
+      "type": "Boolean"
+    },
+    "checkedIn": {
+      "hidden": false,
+      "read_only": false,
+      "required": false,
+      "type": "Boolean"
+    },
+    "analysis": {
+      "hidden": false,
+      "read_only": false,
+      "required": false,
+      "type": "Object"
+    },
+    "suggestions": {
+      "hidden": false,
+      "read_only": false,
+      "required": false,
+      "type": "Array"
+    },
+    "canCheckIn": {
+      "type": "Boolean"
+    },
+    "userProfile": {
+      "className": "UserProfile",
+      "hidden": false,
+      "read_only": false,
+      "required": false,
+      "type": "Pointer"
+    },
+    "personalizedAdvice": {
+      "type": "String"
+    },
+    "mealRecord": {
+      "className": "MealRecord",
+      "hidden": false,
+      "read_only": false,
+      "required": false,
+      "type": "Pointer"
+    },
+    "user": {
+      "className": "_User",
+      "hidden": false,
+      "read_only": false,
+      "required": false,
+      "type": "Pointer"
+    }
+  },
+  "UserProfile": {
+    "updatedAt": {
+      "type": "Date"
+    },
+    "age": {
+      "auto_increment": false,
+      "comment": "用户年龄",
+      "hidden": false,
+      "read_only": false,
+      "required": false,
+      "type": "Number"
+    },
+    "healthcondition": {
+      "hidden": false,
+      "read_only": false,
+      "required": false,
+      "type": "String"
+    },
+    "medicalHistory": {
+      "type": "String"
+    },
+    "objectId": {
+      "type": "String"
+    },
+    "nickname": {
+      "comment": "昵称",
+      "hidden": false,
+      "read_only": false,
+      "required": false,
+      "type": "String"
+    },
+    "medications": {
+      "type": "String"
+    },
+    "createdAt": {
+      "type": "Date"
+    },
+    "foodtemperature": {
+      "hidden": false,
+      "read_only": false,
+      "required": false,
+      "type": "String"
+    },
+    "meatandvegetable": {
+      "hidden": false,
+      "read_only": false,
+      "required": false,
+      "type": "String"
+    },
+    "weight": {
+      "type": "Number"
+    },
+    "bmi": {
+      "type": "Number"
+    },
+    "gender": {
+      "comment": "用户性别",
+      "hidden": false,
+      "read_only": false,
+      "required": false,
+      "type": "String"
+    },
+    "spicefood": {
+      "hidden": false,
+      "read_only": false,
+      "required": false,
+      "type": "String"
+    },
+    "allergies": {
+      "type": "String"
+    },
+    "user": {
+      "className": "_User",
+      "comment": "用户名",
+      "hidden": false,
+      "read_only": false,
+      "required": false,
+      "type": "Pointer"
+    },
+    "height": {
+      "type": "Number"
+    },
+    "sweetfood": {
+      "hidden": false,
+      "read_only": false,
+      "required": false,
+      "type": "String"
+    }
+  },
+  "_Follower": {
+    "updatedAt": {
+      "type": "Date"
+    },
+    "user": {
+      "type": "Pointer",
+      "className": "_User"
+    },
+    "follower": {
+      "type": "Pointer",
+      "className": "_User"
+    },
+    "objectId": {
+      "type": "String"
+    },
+    "createdAt": {
+      "type": "Date"
+    }
+  },
+  "_Conversation": {
+    "unique": {
+      "type": "Boolean"
+    },
+    "updatedAt": {
+      "type": "Date"
+    },
+    "objectId": {
+      "type": "String"
+    },
+    "m": {
+      "type": "Array"
+    },
+    "tr": {
+      "type": "Boolean"
+    },
+    "createdAt": {
+      "type": "Date"
+    },
+    "lm": {
+      "type": "Date"
+    },
+    "uniqueId": {
+      "type": "String"
+    },
+    "mu": {
+      "type": "Array"
+    },
+    "sys": {
+      "type": "Boolean"
+    }
+  },
+  "_Role": {
+    "updatedAt": {
+      "type": "Date"
+    },
+    "name": {
+      "type": "String"
+    },
+    "objectId": {
+      "type": "String"
+    },
+    "roles": {
+      "type": "Relation",
+      "className": "_Role"
+    },
+    "createdAt": {
+      "type": "Date"
+    },
+    "users": {
+      "type": "Relation",
+      "className": "_User"
+    }
+  },
+  "WeeklyChallenge": {
+    "updatedAt": {
+      "type": "Date"
+    },
+    "objectId": {
+      "type": "String"
+    },
+    "successRate": {
+      "auto_increment": false,
+      "hidden": false,
+      "read_only": false,
+      "required": false,
+      "type": "Number"
+    },
+    "createdAt": {
+      "type": "Date"
+    },
+    "targetMeals": {
+      "auto_increment": false,
+      "hidden": false,
+      "read_only": false,
+      "required": false,
+      "type": "Number"
+    },
+    "userProfile": {
+      "className": "UserProfile",
+      "hidden": false,
+      "read_only": false,
+      "required": false,
+      "type": "Pointer"
+    },
+    "completeMeals": {
+      "auto_increment": false,
+      "hidden": false,
+      "read_only": false,
+      "required": false,
+      "type": "Number"
+    },
+    "user": {
+      "className": "_User",
+      "hidden": false,
+      "read_only": false,
+      "required": false,
+      "type": "Pointer"
+    }
+  },
+  "_Followee": {
+    "followee": {
+      "type": "Pointer",
+      "className": "_User"
+    },
+    "objectId": {
+      "type": "String"
+    },
+    "createdAt": {
+      "type": "Date"
+    },
+    "updatedAt": {
+      "type": "Date"
+    },
+    "user": {
+      "type": "Pointer",
+      "className": "_User"
+    }
+  },
+  "_Installation": {
+    "valid": {
+      "type": "Boolean"
+    },
+    "vendor": {
+      "type": "String"
+    },
+    "timeZone": {
+      "type": "String"
+    },
+    "updatedAt": {
+      "type": "Date"
+    },
+    "channels": {
+      "type": "Array"
+    },
+    "objectId": {
+      "type": "String"
+    },
+    "deviceToken": {
+      "type": "String"
+    },
+    "createdAt": {
+      "type": "Date"
+    },
+    "deviceType": {
+      "type": "String"
+    },
+    "installationId": {
+      "type": "String"
+    },
+    "badge": {
+      "type": "Number"
+    }
+  },
+  "EmotionRecord": {
+    "updatedAt": {
+      "type": "Date"
+    },
+    "recordDate": {
+      "type": "Date"
+    },
+    "objectId": {
+      "type": "String"
+    },
+    "emotion": {
+      "type": "String"
+    },
+    "createdAt": {
+      "type": "Date"
+    },
+    "intensity": {
+      "type": "Number"
+    },
+    "note": {
+      "type": "String"
+    },
+    "relatedMealIds": {
+      "type": "Array"
+    },
+    "emotionEmoji": {
+      "type": "String"
+    },
+    "userProfile": {
+      "type": "Pointer",
+      "className": "UserProfile"
+    },
+    "emotionName": {
+      "type": "String"
+    },
+    "user": {
+      "type": "Pointer",
+      "className": "_User"
+    }
+  },
+  "MealRecord": {
+    "description": {
+      "hidden": false,
+      "read_only": false,
+      "required": false,
+      "type": "String"
+    },
+    "mealTime": {
+      "hidden": false,
+      "read_only": false,
+      "required": false,
+      "type": "Date"
+    },
+    "updatedAt": {
+      "type": "Date"
+    },
+    "calories": {
+      "type": "Number"
+    },
+    "objectId": {
+      "type": "String"
+    },
+    "createdAt": {
+      "type": "Date"
+    },
+    "analysis": {
+      "type": "String"
+    },
+    "image": {
+      "hidden": false,
+      "read_only": false,
+      "required": false,
+      "type": "File"
+    },
+    "user": {
+      "className": "UserProfile",
+      "hidden": false,
+      "read_only": false,
+      "required": false,
+      "type": "Pointer"
+    }
+  }
+}

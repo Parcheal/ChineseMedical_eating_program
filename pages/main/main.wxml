@@ -1,0 +1,128 @@
+<view class="container">
+  <!-- 顶部用户信息 -->
+  <view class="header">
+    <view class="user-info">
+      <view class="avatar-container">
+        <view class="avatar-wrapper" wx:if="{{userInfo.avatarUrl}}">
+          <image 
+            class="user-avatar" 
+            src="{{userInfo.avatarUrl}}" 
+            mode="cover"
+            binderror="onAvatarError"
+          ></image>
+        </view>
+        <view class="default-avatar" wx:else>
+          <text class="avatar-text">{{userInfo.nickName ? userInfo.nickName.charAt(0) : '用'}}</text>
+        </view>
+      </view>
+      <view class="user-details">
+        <text class="welcome-text">你好，{{userInfo.nickName || '用户'}}</text>
+        <text class="subtitle">记录每一餐，关注健康每一天</text>
+      </view>
+    </view>
+
+  </view>
+
+  <!-- 功能按钮区域 -->
+  <view class="function-section">
+    <!-- 拍照上传按钮 -->
+    <button 
+      class="function-button primary" 
+      bindtap="chooseImageSource"
+      disabled="{{isUploading}}"
+    >
+      <view class="button-content">
+        <text class="button-icon">📸</text>
+        <text class="button-text">{{isUploading ? '上传中...' : '记录饮食'}}</text>
+        <text class="button-desc">拍照记录每一餐</text>
+      </view>
+    </button>
+    
+    <!-- 情绪记录按钮 -->
+    <button class="function-button secondary" bindtap="goToEmotionRecord">
+      <view class="button-content">
+        <text class="button-icon">💝</text>
+        <text class="button-text">记录情绪</text>
+        <text class="button-desc">关注心理健康</text>
+      </view>
+    </button>
+  </view>
+
+  <!-- 饮食记录列表 -->
+  <view class="records-section">
+    <view class="section-header">
+      <text class="section-title">最近记录</text>
+      <text class="record-count">{{mealRecords.length}}条记录</text>
+    </view>
+    
+    <!-- 加载状态 -->
+    <view class="loading" wx:if="{{loadingRecords}}">
+      <text class="loading-text">加载中...</text>
+    </view>
+    
+    <!-- 记录列表 -->
+    <view class="records-list" wx:if="{{!loadingRecords}}">
+      <view 
+        class="record-item" 
+        wx:for="{{mealRecords}}" 
+        wx:key="id"
+        wx:for-item="record"
+      >
+        <view class="record-image-container">
+          <image 
+            class="record-image" 
+            src="{{record.imageUrl}}" 
+            mode="cover"
+            data-url="{{record.imageUrl}}"
+            bindtap="previewMealImage"
+          ></image>
+        </view>
+        
+        <view class="record-content">
+          <view class="record-header">
+            <text class="record-time">{{formatTime(record.mealTime || record.createdAt)}}</text>
+            <text class="record-calories">{{record.calories}}kcal</text>
+          </view>
+          <text class="record-analysis">{{record.analysis || '暂无分析'}}</text>
+        </view>
+      </view>
+      
+      <!-- 空状态 -->
+      <view class="empty-state" wx:if="{{mealRecords.length === 0}}">
+        <text class="empty-icon">🍽️</text>
+        <text class="empty-text">还没有饮食记录</text>
+        <text class="empty-desc">点击上方按钮开始记录您的第一餐</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 健康问答助手区域 -->
+  <view class="health-qa-section">
+    <view class="qa-header">
+      <text class="qa-icon">🍃</text>
+      <text class="qa-title">同步饮食记录</text>
+    </view>
+    <view class="qa-description">
+      <text class="qa-desc">暂无饮食记录，请先进行健康打卡</text>
+    </view>
+    <button class="qa-chat-button" bindtap="goToHealthQA">
+      <text class="chat-input-text">请输入您的健康问题...</text>
+      <text class="send-icon">发送</text>
+    </button>
+    <button class="clear-chat-button" bindtap="clearHealthQAChat">
+      <text class="clear-text">清空对话</text>
+    </button>
+  </view>
+
+  <!-- 图片预览模态框 -->
+  <view class="image-modal" wx:if="{{showImageModal}}">
+    <view class="modal-backdrop" bindtap="closeImageModal"></view>
+    <view class="modal-content">
+      <image class="preview-image" src="{{previewImage}}" mode="aspectFit"></image>
+      <view class="modal-buttons">
+        <button class="modal-button cancel" bindtap="closeImageModal">取消</button>
+        <button class="modal-button confirm" bindtap="confirmUpload">上传</button>
+      </view>
+    </view>
+  </view>
+</view>
