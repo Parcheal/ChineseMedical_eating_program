@@ -1,0 +1,29 @@
+<view class="home">
+  <view class="greeting">{{greetingText}}</view>
+  <view class="actions"><button class="demo-btn" size="mini" bindtap="refreshDemo">刷新示例数据</button></view>
+
+  <view class="card">
+    <view class="title">7-Day Diet Cycle</view>
+    <view class="cycle-box">
+      <canvas type="2d" canvas-id="ringsCanvas" id="ringsCanvas" class="rings-canvas"></canvas>
+      <view class="center-btn" bindtap="goRecord">＋</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="title">Mood Choice</view>
+    <view class="mood-row">
+      <text class="mood {{selectedMood==='smile'?'active':''}}" data-value="smile" bindtap="onSelectMood">😄</text>
+      <text class="mood {{selectedMood==='sad'?'active':''}}" data-value="sad" bindtap="onSelectMood">😔</text>
+      <text class="mood {{selectedMood==='angry'?'active':''}}" data-value="angry" bindtap="onSelectMood">😠</text>
+      <text class="mood {{selectedMood==='mask'?'active':''}}" data-value="mask" bindtap="onSelectMood">😷</text>
+      <text class="mood {{selectedMood==='melt'?'active':''}}" data-value="melt" bindtap="onSelectMood">🫠</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="title">Emotion-diet Report</view>
+    <canvas type="2d" canvas-id="reportCanvas" id="reportCanvas" class="report-canvas"></canvas>
+  </view>
+</view>
+
