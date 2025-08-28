@@ -3,48 +3,28 @@
     "pages/home/home",
     "pages/auth-login/auth-login",
     "pages/auth-register/auth-register",
-    "pages/index/index",
-    "pages/main/main",
-    "pages/health-qa/health-qa",
-    "pages/user-info/user-info",
-    "pages/forum/forum",
-    "pages/profile/profile",
-    "pages/profile-step2/profile-step2",
-    "pages/profile-step3/profile-step3",
-    "pages/chat/chat",
-    "pages/emotion-chat/emotion-chat",
-    "pages/emotion-record/emotion-record",
-    "pages/settings/settings",
-    "pages/logs/logs"
+    "pages/forum/forum"
   ],
   "entryPagePath": "pages/home/home",
   "window": {
     "navigationBarTextStyle": "white",
-    "navigationBarTitleText": "智能诊疗助手",
-    "navigationBarBackgroundColor": "#667eea",
-    "backgroundColor": "#f8f9fa"
+    "navigationBarTitleText": "心味斋",
+    "navigationBarBackgroundColor": "#0b4b3f",
+    "backgroundColor": "#f5f3ec"
   },
   "tabBar": {
     "color": "#7A7E83",
-    "selectedColor": "#667eea",
+    "selectedColor": "#0b4b3f",
     "borderStyle": "black",
     "backgroundColor": "#ffffff",
     "list": [
       {
-        "pagePath": "pages/main/main",
-        "text": "主页"
-      },
-      {
-        "pagePath": "pages/chat/chat",
-        "text": "Agent"
+        "pagePath": "pages/home/home",
+        "text": "首页"
       },
       {
         "pagePath": "pages/forum/forum",
         "text": "论坛"
-      },
-      {
-        "pagePath": "pages/user-info/user-info",
-        "text": "我的"
       }
     ]
   },

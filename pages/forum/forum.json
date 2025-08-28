@@ -1,6 +1,8 @@
 {
   "navigationBarTitleText": "养生圈",
+  "navigationBarBackgroundColor": "#0b4b3f",
+  "navigationBarTextStyle": "white",
   "enablePullDownRefresh": true,
-  "onReachBottomDistance": 50,
-  "backgroundTextStyle": "dark"
+  "backgroundTextStyle": "dark",
+  "usingComponents": {}
 }

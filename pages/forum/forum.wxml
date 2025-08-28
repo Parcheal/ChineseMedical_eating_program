@@ -1,214 +1,71 @@
 <view class="forum-container">
-  <!-- 顶部分类标签 -->
-  <view class="category-tabs">
-    <scroll-view class="tabs-scroll" scroll-x="true">
-      <view class="tabs-container">
-        <view 
-          class="tab-item {{selectedCategory === item ? 'active' : ''}}"
-          wx:for="{{categories}}"
-          wx:key="*this"
-          data-category="{{item}}"
-          bindtap="switchCategory"
-        >
-          {{item}}
-        </view>
-      </view>
-    </scroll-view>
+  <!-- 顶部导航栏 -->
+  <view class="top-nav">
+    <view class="nav-item">发布广场</view>
+    <view class="nav-item">消息</view>
   </view>
 
-  <!-- 帖子列表 -->
-  <view class="posts-container">
-    <!-- 加载状态 -->
-    <view class="loading-container" wx:if="{{loading}}">
-      <text class="loading-text">加载中...</text>
+  <!-- 轮播图片区域 -->
+  <view class="banner-section">
+    <swiper class="banner-swiper" indicator-dots="{{true}}" autoplay="{{true}}" interval="3000" duration="500">
+      <swiper-item wx:for="{{bannerImages}}" wx:key="index">
+        <image class="banner-image" src="{{item}}" mode="aspectFill"></image>
+      </swiper-item>
+    </swiper>
+  </view>
+
+  <!-- 导航标签栏 -->
+  <view class="tab-bar">
+    <view class="tab-item {{activeTab === 'hot' ? 'active' : ''}}" bindtap="switchTab" data-tab="hot">最热</view>
+    <view class="tab-center">
+      <view class="add-btn" bindtap="showAddPost">+</view>
     </view>
-
-    <!-- 帖子列表 -->
-    <view class="posts-list" wx:if="{{!loading}}">
-      <view class="post-item" wx:for="{{posts}}" wx:key="id" wx:for-item="post">
-        <!-- 用户信息 -->
-        <view class="post-header">
-          <view class="user-info">
-            <view class="avatar-wrapper">
-              <image 
-                class="user-avatar" 
-                src="{{post.author.avatarUrl}}" 
-                mode="cover"
-                wx:if="{{post.author.avatarUrl}}"
-              ></image>
-              <view class="default-avatar" wx:else>
-                <text class="avatar-text">{{post.author.nickname.charAt(0)}}</text>
-              </view>
-            </view>
-            <view class="user-details">
-              <text class="username">{{post.author.nickname}}</text>
-              <view class="post-meta">
-                <text class="post-time">{{post.timeAgo}}</text>
-                <text class="post-category">{{post.category}}</text>
-                <text class="constitution" wx:if="{{post.author.constitution}}">{{post.author.constitution}}</text>
-              </view>
-            </view>
-          </view>
-        </view>
-
-        <!-- 帖子内容 -->
-        <view class="post-content">
-          <text class="post-text" wx:if="{{post.content}}">{{post.content}}</text>
-          
-          <!-- 图片网格 -->
-          <view class="images-grid {{post.imageGridClass}}" wx:if="{{post.images.length > 0}}">
-            <view 
-              class="image-item {{post.images.length === 1 ? 'single' : ''}}"
-              wx:for="{{post.images}}"
-              wx:key="*this"
-              wx:for-item="image"
-              wx:for-index="imageIndex"
-            >
-              <image 
-                class="post-image" 
-                src="{{image}}" 
-                mode="{{post.images.length === 1 ? 'aspectFit' : 'aspectFill'}}"
-                data-url="{{image}}"
-                data-urls="{{post.images}}"
-                bindtap="previewImage"
-                binderror="onImageError"
-                bindload="onImageLoad"
-                lazy-load="false"
-                show-menu-by-longpress="true"
-              ></image>
-            </view>
-          </view>
-        </view>
-
-        <!-- 互动按钮 -->
-        <view class="post-actions">
-          <view 
-            class="action-item {{post.isLiked ? 'liked' : ''}}"
-            data-post-id="{{post.id}}"
-            bindtap="toggleLike"
-          >
-            <text class="action-icon">{{post.isLiked ? '❤️' : '🤍'}}</text>
-            <text class="action-text">{{post.likeCount > 0 ? post.likeCount : '点赞'}}</text>
-          </view>
-          
-          <view 
-            class="action-item"
-            data-post-id="{{post.id}}"
-            bindtap="commentPost"
-          >
-            <text class="action-icon">💬</text>
-            <text class="action-text">{{post.commentCount > 0 ? post.commentCount : '评论'}}</text>
-          </view>
-          
-          <view 
-            class="action-item"
-            data-post-id="{{post.id}}"
-            bindtap="sharePost"
-          >
-            <text class="action-icon">🔗</text>
-            <text class="action-text">分享</text>
-          </view>
-        </view>
-      </view>
-
-      <!-- 加载更多 -->
-      <view class="load-more" wx:if="{{loadingMore}}">
-        <text class="load-more-text">加载更多...</text>
-      </view>
-
-      <!-- 没有更多 -->
-      <view class="no-more" wx:if="{{!hasMore && posts.length > 0}}">
-        <text class="no-more-text">没有更多了</text>
-      </view>
-
-      <!-- 空状态 -->
-      <view class="empty-state" wx:if="{{posts.length === 0 && !loading}}">
-        <text class="empty-icon">🍽️</text>
-        <text class="empty-text">还没有分享内容</text>
-        <text class="empty-desc">成为第一个分享健康饮食心得的人吧！</text>
-        <button class="start-share-btn" bindtap="showPublishModal">
-          <text class="btn-icon">✏️</text>
-          <text class="btn-text">开始分享</text>
-        </button>
-      </view>
-    </view>
+    <view class="tab-item {{activeTab === 'latest' ? 'active' : ''}}" bindtap="switchTab" data-tab="latest">最新</view>
   </view>
 
-  <!-- 发帖按钮 -->
-  <view class="fab-button" bindtap="showPublishModal">
-    <text class="fab-icon">✏️</text>
-  </view>
-
-  <!-- 发帖模态框 -->
-  <view class="post-modal" wx:if="{{showPostModal}}">
-    <view class="modal-backdrop" bindtap="closePublishModal"></view>
-    <view class="modal-content">
-      <view class="modal-header">
-        <text class="modal-title">分享心得</text>
-        <button class="close-button" bindtap="closePublishModal">✕</button>
+  <!-- 帖子列表区域 -->
+  <view class="posts-section">
+    <view class="post-item" wx:for="{{posts}}" wx:key="id" bindtap="viewPost" data-id="{{item.id}}">
+      <!-- 用户信息 -->
+      <view class="post-header">
+        <view class="user-avatar">
+          <image src="{{item.avatar}}" mode="aspectFill"></image>
+        </view>
+        <view class="user-info">
+          <view class="username">{{item.author}}</view>
+          <view class="post-time">{{item.time}}</view>
+        </view>
+        <view class="post-score">{{item.score}}</view>
       </view>
 
-      <view class="modal-body">
-        <!-- 分类选择 -->
-        <view class="category-selector">
-          <text class="selector-label">分类：</text>
-          <view class="category-options">
-            <text 
-              class="category-option {{newPost.category === item ? 'selected' : ''}}"
-              wx:for="{{categories.slice(1)}}"
-              wx:key="*this"
-              data-category="{{item}}"
-              bindtap="selectPostCategory"
-            >
-              {{item}}
-            </text>
-          </view>
-        </view>
-
-        <!-- 内容输入 -->
-        <textarea 
-          class="content-input"
-          placeholder="分享你的饮食心得、健康体验..."
-          value="{{newPost.content}}"
-          bindinput="handlePostInput"
-          maxlength="500"
-          show-confirm-bar="false"
-        ></textarea>
-
-        <!-- 图片选择 -->
-        <view class="image-section">
-          <view class="images-grid">
-            <view 
-              class="image-item"
-              wx:for="{{newPost.images}}"
-              wx:key="*this"
-              wx:for-index="index"
-            >
-              <image class="selected-image" src="{{item}}" mode="aspectFill"></image>
-              <view class="remove-image" data-index="{{index}}" bindtap="removeImage">✕</view>
-            </view>
-            
-            <view 
-              class="add-image-button" 
-              wx:if="{{newPost.images.length < 9}}"
-              bindtap="chooseImages"
-            >
-              <text class="add-icon">📷</text>
-              <text class="add-text">添加图片</text>
-            </view>
+      <!-- 帖子内容 -->
+      <view class="post-content">
+        <view class="post-title">{{item.title}}</view>
+        <view class="post-text" wx:if="{{item.content}}">{{item.content}}</view>
+        
+        <!-- 检查表项目 -->
+        <view class="checklist" wx:if="{{item.checklist}}">
+          <view class="check-item" wx:for="{{item.checklist}}" wx:key="index" wx:for-item="checkItem">
+            <view class="check-icon">✓</view>
+            <view class="check-text">{{checkItem}}</view>
           </view>
         </view>
       </view>
 
-      <view class="modal-footer">
-        <button class="cancel-button" bindtap="closePublishModal">取消</button>
-        <button 
-          class="publish-button {{isPublishing ? 'disabled' : ''}}" 
-          bindtap="publishPost"
-          disabled="{{isPublishing}}"
-        >
-          {{isPublishing ? '发布中...' : '发布'}}
-        </button>
+      <!-- 互动按钮 -->
+      <view class="post-actions">
+        <view class="action-item">
+          <view class="action-icon">❤</view>
+          <view class="action-count">{{item.likes}}</view>
+        </view>
+        <view class="action-item">
+          <view class="action-icon">💬</view>
+          <view class="action-count">{{item.comments}}</view>
+        </view>
+        <view class="action-item">
+          <view class="action-icon">⭐</view>
+          <view class="action-count">{{item.favorites}}</view>
+        </view>
       </view>
     </view>
   </view>
