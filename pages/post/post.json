@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "发帖",
+  "navigationBarBackgroundColor": "#083a2a",
+  "navigationBarTextStyle": "white",
+  "backgroundColor": "#f5f3ec",
+  "enablePullDownRefresh": false,
+  "disableScroll": false
+}

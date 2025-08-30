@@ -3,7 +3,12 @@
     "pages/home/home",
     "pages/auth-login/auth-login",
     "pages/auth-register/auth-register",
-    "pages/forum/forum"
+    "pages/forum/forum",
+    "pages/message/message",
+    "pages/post/post",
+    "pages/post-detail/post-detail",
+    "pages/my-favorites/my-favorites",
+    "pages/profile/profile"
   ],
   "entryPagePath": "pages/home/home",
   "window": {

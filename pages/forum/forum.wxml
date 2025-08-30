@@ -1,72 +1,142 @@
 <view class="forum-container">
-  <!-- 顶部导航栏 -->
-  <view class="top-nav">
-    <view class="nav-item">发布广场</view>
-    <view class="nav-item">消息</view>
-  </view>
+  <!-- 顶部采用微信原生导航栏，仅此一处，不再自定义第二层标题 -->
 
   <!-- 轮播图片区域 -->
   <view class="banner-section">
-    <swiper class="banner-swiper" indicator-dots="{{true}}" autoplay="{{true}}" interval="3000" duration="500">
+    <swiper class="banner-swiper" indicator-dots="{{true}}" autoplay="{{true}}" interval="3000" duration="500" current="{{currentBanner}}" bindchange="onBannerChange">
       <swiper-item wx:for="{{bannerImages}}" wx:key="index">
-        <image class="banner-image" src="{{item}}" mode="aspectFill"></image>
+        <image src="{{item}}" mode="aspectFill" class="banner-image" />
       </swiper-item>
     </swiper>
+    
+    <!-- 左右翻页按钮 -->
+    <view class="banner-nav-btn banner-nav-prev" bindtap="prevBanner">
+      <text class="nav-icon">‹</text>
+    </view>
+    <view class="banner-nav-btn banner-nav-next" bindtap="nextBanner">
+      <text class="nav-icon">›</text>
+    </view>
+    
+    <!-- 叠加在轮播图上的文本导航：个人中心 / 发布广场 / 排行榜 -->
+    <view class="banner-overlay">
+      <view class="overlay-item" bindtap="goToMessage">个人中心</view>
+      <view class="overlay-item active">发布广场</view>
+      <view class="overlay-item" bindtap="goToRank">排行榜</view>
+    </view>
   </view>
 
-  <!-- 导航标签栏 -->
+  <!-- 导航标签栏：最热 ＋ 最新 -->
   <view class="tab-bar">
     <view class="tab-item {{activeTab === 'hot' ? 'active' : ''}}" bindtap="switchTab" data-tab="hot">最热</view>
-    <view class="tab-center">
-      <view class="add-btn" bindtap="showAddPost">+</view>
-    </view>
+    <view class="add-btn" bindtap="showAddPost">+</view>
     <view class="tab-item {{activeTab === 'latest' ? 'active' : ''}}" bindtap="switchTab" data-tab="latest">最新</view>
   </view>
 
   <!-- 帖子列表区域 -->
   <view class="posts-section">
-    <view class="post-item" wx:for="{{posts}}" wx:key="id" bindtap="viewPost" data-id="{{item.id}}">
-      <!-- 用户信息 -->
-      <view class="post-header">
-        <view class="user-avatar">
-          <image src="{{item.avatar}}" mode="aspectFill"></image>
+    <view class="post-item" wx:for="{{posts}}" wx:for-index="pIndex" wx:for-item="item" wx:key="id">
+      <!-- 帖子卡片时间 - 放在卡片右上角 -->
+      <view class="post-time-corner">{{item.time}}</view>
+      
+      <!-- 朋友圈布局：左侧头像 + 右侧内容 -->
+      <view class="moments-layout">
+        <!-- 左侧头像 -->
+        <view class="user-avatar" catchtap="goToUserProfile" data-author="{{item.authorId}}">
+          <view class="avatar-placeholder">{{item.author.charAt(0)}}</view>
         </view>
-        <view class="user-info">
-          <view class="username">{{item.author}}</view>
-          <view class="post-time">{{item.time}}</view>
-        </view>
-        <view class="post-score">{{item.score}}</view>
-      </view>
-
-      <!-- 帖子内容 -->
-      <view class="post-content">
-        <view class="post-title">{{item.title}}</view>
-        <view class="post-text" wx:if="{{item.content}}">{{item.content}}</view>
         
-        <!-- 检查表项目 -->
-        <view class="checklist" wx:if="{{item.checklist}}">
-          <view class="check-item" wx:for="{{item.checklist}}" wx:key="index" wx:for-item="checkItem">
-            <view class="check-icon">✓</view>
-            <view class="check-text">{{checkItem}}</view>
+        <!-- 右侧内容区域 -->
+        <view class="moments-content">
+          <!-- 用户名 -->
+          <view class="username" catchtap="goToUserProfile" data-author="{{item.authorId}}">{{item.author}}</view>
+          
+          <!-- 帖子标题和内容 -->
+          <view class="post-text" bindtap="viewPost" data-id="{{item.id}}">{{item.title}}</view>
+          
+          <!-- 话题标签 -->
+          <view class="post-topics" wx:if="{{item.topics && item.topics.length}}">
+            <text class="topic-tag" wx:for="{{item.topics}}" wx:key="index">{{item}}</text>
+          </view>
+          
+          <!-- 图片网格 -->
+          <view class="moments-images" wx:if="{{item.images && item.images.length}}" bindtap="viewPost" data-id="{{item.id}}">
+            <view class="image-grid image-count-{{item.images.length > 4 ? 4 : item.images.length}}">
+              <image 
+                wx:for="{{item.images}}" 
+                wx:for-index="imgIndex"
+                wx:key="index" 
+                src="{{item}}" 
+                mode="aspectFill" 
+                class="moments-image"
+                wx:if="{{imgIndex < 4}}"
+              />
+              <!-- 显示更多图片的提示 -->
+              <view class="more-images" wx:if="{{item.images.length > 4 && imgIndex === 3}}">
+                <text>+{{item.images.length - 4}}</text>
+              </view>
+            </view>
+          </view>
+          
+          <!-- 底部操作按钮 - 横向布局 -->
+          <view class="moments-footer-center">
+            <view class="moments-actions-center">
+              <view class="action-item-center" catchtap="toggleLike" data-id="{{item.id}}">
+                <text class="action-icon-center {{item.isLiked ? 'liked' : ''}}">{{item.isLiked ? '❤️' : '🤍'}}</text>
+                <text class="action-text-center" wx:if="{{item.likes > 0}}">{{item.likes}}</text>
+              </view>
+              <view class="action-item-center" catchtap="viewPost" data-id="{{item.id}}">
+                <text class="action-icon-center">💬</text>
+                <text class="action-text-center" wx:if="{{item.comments > 0}}">{{item.comments}}</text>
+              </view>
+              <view class="action-item-center" catchtap="toggleFavorite" data-id="{{item.id}}">
+                <text class="action-icon-center {{item.isFavorited ? 'favorited' : ''}}">{{item.isFavorited ? '⭐' : '☆'}}</text>
+                <text class="action-text-center" wx:if="{{item.favorites > 0}}">{{item.favorites}}</text>
+              </view>
+            </view>
           </view>
         </view>
       </view>
 
-      <!-- 互动按钮 -->
-      <view class="post-actions">
-        <view class="action-item">
-          <view class="action-icon">❤</view>
-          <view class="action-count">{{item.likes}}</view>
+
+    </view>
+  </view>
+
+  <!-- 排行榜弹窗 -->
+  <view class="ranking-modal" wx:if="{{showRankingModal}}" bindtap="hideRanking">
+    <view class="ranking-content" catchtap="">
+      <view class="ranking-header">
+        <text class="ranking-title">饮食打卡排行榜</text>
+        <view class="close-btn" bindtap="hideRanking">×</view>
+      </view>
+      <view class="ranking-list">
+        <!-- 加载中 -->
+        <view class="ranking-loading" wx:if="{{loadingRanking}}">
+          <view class="loading-spinner"></view>
+          <text>加载中...</text>
         </view>
-        <view class="action-item">
-          <view class="action-icon">💬</view>
-          <view class="action-count">{{item.comments}}</view>
+        
+        <!-- 排行榜数据 -->
+        <view wx:elif="{{rankingList.length > 0}}">
+          <view class="ranking-item" wx:for="{{rankingList}}" wx:key="index">
+            <view class="rank-number">{{index + 1}}</view>
+            <view class="rank-avatar">{{item.nickname.charAt(0)}}</view>
+            <view class="rank-info">
+              <view class="rank-name">{{item.nickname}}</view>
+              <view class="rank-score">{{item.checkinCount}}次打卡</view>
+            </view>
+          </view>
         </view>
-        <view class="action-item">
-          <view class="action-icon">⭐</view>
-          <view class="action-count">{{item.favorites}}</view>
+        
+        <!-- 空状态 -->
+        <view class="no-ranking" wx:else>
+          <text>暂无打卡数据</text>
         </view>
       </view>
     </view>
+  </view>
+
+  <!-- 回到顶部按钮 -->
+  <view class="back-to-top" wx:if="{{showBackToTop}}" bindtap="backToTop">
+    <text class="back-to-top-icon">↑</text>
   </view>
 </view>

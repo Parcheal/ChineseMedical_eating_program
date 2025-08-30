@@ -1,0 +1,111 @@
+<view class="profile-container">
+  <!-- 个人信息区域 -->
+  <view class="profile-header">
+    <view wx:if="{{profile}}" class="profile-info">
+      <view class="profile-avatar">
+        <view class="avatar-placeholder">{{profile.avatarChar}}</view>
+      </view>
+      <view class="profile-details">
+        <view class="profile-name">{{profile.nickname || '用户'}}</view>
+        <view class="profile-meta">
+          <text class="profile-stats">共发布 {{posts.length}} 篇帖子</text>
+        </view>
+        <view wx:if="{{isCurrentUser}}" class="edit-profile-btn" bindtap="editProfile">
+          编辑资料
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 帖子列表区域 -->
+  <view class="posts-section">
+    <view class="section-title">
+      <text>{{isCurrentUser ? '我的发帖' : 'TA的发帖'}}</text>
+      <text class="post-count">({{posts.length}})</text>
+    </view>
+    
+    <!-- 帖子列表 -->
+    <block wx:if="{{posts.length > 0}}">
+      <view class="post-item" wx:for="{{posts}}" wx:for-index="pIndex" wx:for-item="item" wx:key="id" bindtap="viewPost" data-id="{{item.id}}">
+        <!-- 用户信息 -->
+        <view class="post-header">
+          <view class="user-avatar">
+            <view class="avatar-placeholder">{{item.author.charAt(0)}}</view>
+          </view>
+          <view class="user-info">
+            <view class="username">{{item.author}}</view>
+            <view class="post-time">{{item.time}}</view>
+          </view>
+        </view>
+
+        <!-- 帖子内容 -->
+        <view class="post-content">
+          <view class="post-title">{{item.title}}</view>
+          <view class="post-text" wx:if="{{item.content}}">{{item.content}}</view>
+
+          <!-- 话题标签 -->
+          <view class="post-topics" wx:if="{{item.topics && item.topics.length}}">
+            <view class="topic-tag" wx:for="{{item.topics}}" wx:key="index">{{item}}</view>
+          </view>
+
+          <!-- @用户标签 -->
+          <view class="post-mentions" wx:if="{{item.mentions && item.mentions.length}}">
+            <view class="mention-tag" wx:for="{{item.mentions}}" wx:key="index">{{item}}</view>
+          </view>
+
+          <!-- 位置信息 -->
+          <view class="post-location" wx:if="{{item.location}}">
+            <text class="location-icon">📍</text>
+            <text class="location-text">{{item.location}}</text>
+          </view>
+
+          <!-- 图片网格 -->
+          <view class="post-images" wx:if="{{item.images && item.images.length}}">
+            <view class="image-grid {{item.images.length === 1 ? 'single' : (item.images.length === 2 ? 'double' : 'multiple')}}">
+              <image 
+                wx:for="{{item.images}}" 
+                wx:key="index" 
+                src="{{item}}" 
+                mode="aspectFill" 
+                class="post-image"
+                data-src="{{item}}"
+                data-urls="{{item.images}}"
+                bindtap="previewImage"
+                catchtap
+              />
+            </view>
+          </view>
+        </view>
+
+        <!-- 互动统计（不可点击） -->
+        <view class="post-actions">
+          <view class="interaction-actions">
+            <view class="action-item">
+              <text class="action-icon">❤️</text>
+              <text class="action-text">{{item.likes}}</text>
+            </view>
+            <view class="action-item comment-display">
+              <text class="action-icon">💬</text>
+              <text class="action-text">{{item.comments}}</text>
+            </view>
+            <view class="action-item">
+              <text class="action-icon">⭐</text>
+              <text class="action-text">{{item.favorites}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </block>
+    
+    <!-- 空状态 -->
+    <view wx:else class="empty-state">
+      <view class="empty-icon">📝</view>
+      <view class="empty-text">{{isCurrentUser ? '还没有发布过帖子' : 'TA还没有发布过帖子'}}</view>
+      <view wx:if="{{isCurrentUser}}" class="empty-action" bindtap="goToPost">
+        去发布第一篇帖子
+      </view>
+    </view>
+  </view>
+</view>
+
+

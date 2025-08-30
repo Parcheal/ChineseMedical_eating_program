@@ -1,0 +1,146 @@
+<!--pages/message/message.wxml-->
+<view class="message-container">
+  <!-- 个人中心头部 -->
+  <view class="personal-header">
+    <view class="header-info">
+      <view class="user-avatar">
+        <view class="avatar-placeholder">{{userInfo.avatarChar || 'U'}}</view>
+      </view>
+      <view class="user-details">
+        <view class="user-name">{{userInfo.nickname || '用户'}}</view>
+        <view class="user-stats">
+          <text class="stats-item">帖子 {{userPostCount || 0}}</text>
+          <text class="stats-item">点赞 {{userLikeCount || 0}}</text>
+          <text class="stats-item">收藏 {{userFavoriteCount || 0}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="header-actions">
+      <view class="action-btn" bindtap="editProfile">
+        编辑资料
+      </view>
+      <view class="action-btn" bindtap="viewMyProfile">
+        查看主页
+      </view>
+    </view>
+  </view>
+
+  <!-- 标签栏 -->
+  <view class="tab-bar">
+    <view 
+      wx:for="{{tabText}}" 
+      wx:key="index"
+      class="tab-item {{activeTab === index ? 'active' : ''}}"
+      data-index="{{index}}"
+      bindtap="switchTab"
+    >
+      {{item}}
+    </view>
+  </view>
+
+  <!-- 消息列表 -->
+  <view class="message-list">
+    <block wx:if="{{messages.length > 0}}">
+      <view 
+        wx:for="{{messages}}" 
+        wx:key="id"
+        class="message-item {{item.isRead ? 'read' : 'unread'}}"
+        data-id="{{item.id}}"
+        bindtap="viewMessage"
+      >
+        <!-- 消息图标 -->
+        <view class="message-icon">
+          <text wx:if="{{item.type === 'comment'}}" class="icon">💬</text>
+          <text wx:elif="{{item.type === 'like'}}" class="icon">❤️</text>
+          <text wx:elif="{{item.type === 'favorite'}}" class="icon">⭐</text>
+          <text wx:elif="{{item.type === 'chat'}}" class="icon">💭</text>
+        </view>
+
+        <!-- 消息内容 -->
+        <view class="message-content">
+          <!-- 收藏类型显示详细信息 -->
+          <block wx:if="{{item.type === 'favorite'}}">
+            <view class="message-title">{{item.postTitle}}</view>
+            <view class="message-text">{{item.postContent}}</view>
+            
+            <!-- 话题标签 -->
+            <view wx:if="{{item.postTopics && item.postTopics.length}}" class="post-topics">
+              <text wx:for="{{item.postTopics}}" wx:key="index" class="topic-tag">{{item}}</text>
+            </view>
+            
+            <!-- 帖子图片预览 -->
+            <view wx:if="{{item.postImages && item.postImages.length}}" class="post-images-preview">
+              <image 
+                wx:for="{{item.postImages}}" 
+                wx:key="index" 
+                src="{{item}}" 
+                mode="aspectFill" 
+                class="preview-image"
+                data-images="{{item.postImages}}"
+                data-index="{{index}}"
+                bindtap="previewPostImages"
+                catchtap
+              ></image>
+            </view>
+            
+            <view class="message-meta">
+              <text class="message-author">{{item.postAuthor}}</text>
+              <text class="message-time">收藏于 {{item.time}}</text>
+              <text wx:if="{{item.postCommentCount > 0}}" class="message-count">{{item.postCommentCount}}条评论</text>
+              <text wx:if="{{item.postLikeCount > 0}}" class="message-count">{{item.postLikeCount}}个点赞</text>
+            </view>
+          </block>
+          
+          <!-- 其他类型保持原样 -->
+          <block wx:else>
+            <view class="message-title">{{item.title}}</view>
+            <view class="message-text">{{item.content}}</view>
+            <view class="message-meta">
+              <text class="message-time">{{item.time}}</text>
+              <text wx:if="{{item.commentCount > 0}}" class="message-count">{{item.commentCount}}条评论</text>
+              <text wx:if="{{item.likeCount > 0}}" class="message-count">{{item.likeCount}}个点赞</text>
+            </view>
+          </block>
+        </view>
+
+        <!-- 操作按钮 -->
+        <view class="message-actions">
+          <view 
+            class="action-btn"
+            data-id="{{item.id}}"
+            data-type="{{item.type}}"
+            bindtap="{{item.type === 'favorite' ? 'removeFavorite' : 'untrackPost'}}"
+            catchtap
+          >
+            {{item.type === 'favorite' ? '取消收藏' : '取消追踪'}}
+          </view>
+        </view>
+
+        <!-- 未读标记 -->
+        <view wx:if="{{!item.isRead}}" class="unread-dot"></view>
+      </view>
+    </block>
+
+    <!-- 空状态 -->
+    <view wx:elif="{{!loading}}" class="empty-state">
+      <view class="empty-icon">📭</view>
+      <view class="empty-text">暂无{{tabText[activeTab]}}消息</view>
+    </view>
+
+    <!-- 加载状态 -->
+    <view wx:if="{{loading}}" class="loading-state">
+      <view class="loading-text">加载中...</view>
+    </view>
+
+    <!-- 加载更多 -->
+    <view wx:if="{{hasMore && !loading && messages.length > 0}}" class="load-more">
+      <view class="load-more-text" bindtap="loadMessages">点击加载更多</view>
+    </view>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="bottom-actions">
+    <view class="action-btn" bindtap="clearAllMessages">清空消息</view>
+    <view class="action-btn" bindtap="refreshData">刷新</view>
+  </view>
+</view>

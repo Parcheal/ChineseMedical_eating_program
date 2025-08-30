@@ -1,31 +1,10 @@
 /* pages/forum/forum.wxss */
-.forum-container {
-  min-height: 100vh;
-  background: #f5f3ec;
-}
+.forum-container { min-height: 100vh; background: rgb(245, 240, 221); }
 
-/* 顶部导航栏 */
-.top-nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 20rpx 30rpx;
-  background: #fff;
-  border-bottom: 1rpx solid #f0f0f0;
-}
-
-.nav-item {
-  color: rgb(134, 91, 51);
-  font-size: 37rpx;
-  font-weight: 700;
-  line-height: 51rpx;
-}
+/* 删除自定义上部导航，仅保留原生导航栏 */
 
 /* 轮播图片区域 */
-.banner-section {
-  height: 400rpx;
-  background: #fff;
-}
+.banner-section { height: 778rpx; background: #fff; position: relative; }
 
 .banner-swiper {
   height: 100%;
@@ -36,122 +15,445 @@
   height: 100%;
 }
 
-/* 导航标签栏 */
-.tab-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 20rpx 30rpx;
-  background: #fff;
-  border-bottom: 1rpx solid #f0f0f0;
-}
-
-.tab-item {
-  color: rgb(182, 151, 106);
-  font-size: 37rpx;
-  font-weight: 700;
-  line-height: 51rpx;
-  transition: color 0.3s;
-}
-
-.tab-item.active {
-  color: #0b4b3f;
-}
-
-.tab-center {
-  flex: 1;
-  display: flex;
-  justify-content: center;
-}
-
-.add-btn {
-  width: 80rpx;
-  height: 80rpx;
+/* 轮播图左右翻页按钮 */
+.banner-nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 60rpx;
+  height: 60rpx;
+  background: rgba(0, 0, 0, 0.3);
   border-radius: 50%;
-  background: #f0f0f0;
-  color: rgb(119, 119, 119);
-  font-size: 42rpx;
-  line-height: 80rpx;
-  text-align: center;
   display: flex;
   align-items: center;
   justify-content: center;
+  z-index: 10;
+  transition: all 0.3s ease;
+}
+
+.banner-nav-btn:active {
+  background: rgba(0, 0, 0, 0.5);
+  transform: translateY(-50%) scale(0.9);
+}
+
+.banner-nav-prev {
+  left: 20rpx;
+}
+
+.banner-nav-next {
+  right: 20rpx;
+}
+
+.nav-icon {
+  color: white;
+  font-size: 32rpx;
+  font-weight: bold;
+  line-height: 1;
+}
+
+/* 覆盖在轮播上的子导航 - 中心对称布局 */
+.banner-overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 24rpx;
+  display: grid;
+  grid-template-columns: minmax(80rpx, 1fr) auto minmax(80rpx, 1fr);
+  align-items: center;
+  padding: 0 40rpx;
+  pointer-events: auto;
+  gap: 20rpx;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.banner-overlay .overlay-item { 
+  color: rgb(134, 91, 51); 
+  font-size: 36rpx; 
+  font-weight: 600;
+  text-shadow: 0 1rpx 2rpx rgba(255,255,255,0.8);
+  transition: all 0.3s ease;
+}
+
+/* 第一个项目（个人中心）- 左对齐 */
+.banner-overlay .overlay-item:first-child {
+  text-align: left;
+  justify-self: start;
+}
+
+/* 第二个项目（发布广场）- 居中，突出显示 */
+.banner-overlay .overlay-item:nth-child(2) {
+  text-align: center;
+  justify-self: center;
+  position: relative;
+  padding: 8rpx 24rpx;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 12rpx;
+  backdrop-filter: blur(10rpx);
+  border: 1rpx solid rgba(255, 255, 255, 0.3);
+}
+
+/* 第三个项目（排行榜）- 右对齐 */
+.banner-overlay .overlay-item:last-child {
+  text-align: right;
+  justify-self: end;
+}
+
+.banner-overlay .overlay-item.active { 
+  color: #0b4b3f; 
+  font-weight: 700;
+  text-shadow: 0 1rpx 2rpx rgba(255,255,255,0.9);
+  transform: scale(1.05);
+}
+
+/* 中心项目（发布广场）激活时的特殊样式 */
+.banner-overlay .overlay-item:nth-child(2).active {
+  background: rgba(255, 255, 255, 0.25);
+  border: 1rpx solid rgba(11, 75, 63, 0.3);
+  box-shadow: 0 2rpx 8rpx rgba(11, 75, 63, 0.2);
+}
+
+.banner-overlay .overlay-item:active {
+  transform: scale(0.95);
+}
+
+/* 导航标签栏 - 美化版 */
+.tab-bar { 
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+  gap: 80rpx; 
+  padding: 20rpx 40rpx; 
+  background: linear-gradient(135deg, #f5f0dd 0%, #ede7d3 100%); 
+  border-bottom: 1rpx solid rgba(139, 115, 85, 0.15);
+  position: relative;
+}
+
+.tab-bar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1rpx;
+  background: linear-gradient(90deg, transparent 0%, rgba(139, 115, 85, 0.3) 50%, transparent 100%);
+}
+
+.tab-item { 
+  color: #A0956B; 
+  font-size: 32rpx; 
+  font-weight: bold; 
+  line-height: 1.2; 
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  padding: 12rpx 24rpx;
+  border-radius: 12rpx;
+  position: relative;
+  min-width: 100rpx;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10rpx);
+  border: 1rpx solid rgba(255, 255, 255, 0.2);
+}
+
+.tab-item:active {
+  transform: scale(0.95);
+}
+
+.tab-item.active { 
+  color: #0b4b3f; 
+  background: rgba(255, 255, 255, 0.4);
+  box-shadow: 
+    0 4rpx 12rpx rgba(139, 115, 85, 0.15),
+    inset 0 1rpx 0 rgba(255, 255, 255, 0.5);
+  transform: translateY(-2rpx);
+}
+
+.tab-item.active::after {
+  content: '';
+  position: absolute;
+  bottom: -8rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 24rpx;
+  height: 4rpx;
+  background: #0b4b3f;
+  border-radius: 6rpx;
+}
+
+/* 发帖按钮 - 美化版 */
+.add-btn { 
+  width: 96rpx; 
+  height: 96rpx; 
+  border-radius: 50%; 
+  background: linear-gradient(135deg, #8B7355 0%, #A0956B 100%);
+  color: #fff;
+  font-size: 48rpx; 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  line-height: 1;
+  box-shadow: 
+    0 6rpx 18rpx rgba(139, 115, 85, 0.3),
+    0 3rpx 6rpx rgba(139, 115, 85, 0.2),
+    inset 0 1rpx 0 rgba(255, 255, 255, 0.2);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  z-index: 2;
+  transform: translateY(-4rpx);
+}
+
+.add-btn::before {
+  content: '';
+  position: absolute;
+  top: -4rpx;
+  left: -4rpx;
+  right: -4rpx;
+  bottom: -4rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(139, 115, 85, 0.3) 0%, rgba(160, 149, 107, 0.3) 100%);
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.add-btn:active {
+  transform: scale(0.92);
+  box-shadow: 
+    0 4rpx 12rpx rgba(139, 115, 85, 0.4),
+    0 2rpx 4rpx rgba(139, 115, 85, 0.3),
+    inset 0 2rpx 4rpx rgba(0, 0, 0, 0.1);
+}
+
+.add-btn:active::before {
+  opacity: 1;
+}
+
+/* 标签文字样式 */
+.tab-text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+}
+
+/* 发帖按钮图标 */
+.add-icon {
+  font-size: 56rpx;
+  filter: drop-shadow(0 1rpx 2rpx rgba(0, 0, 0, 0.2));
 }
 
 /* 帖子列表区域 */
 .posts-section {
   padding: 20rpx;
+  background: rgb(245, 240, 221);
+  border-radius: 12rpx 12rpx 0 0;
+  margin-top: 12rpx;
 }
 
-.post-item {
-  background: #fff;
+/* 朋友圈样式帖子卡片 */
+.post-item { 
+  background: #fff; 
+  padding: 24rpx; 
+  margin: 0 12rpx 16rpx 12rpx;
   border-radius: 12rpx;
-  padding: 24rpx;
-  margin-bottom: 20rpx;
-  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.05);
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.08);
+  border: none;
+  position: relative;
 }
 
-/* 用户信息 */
-.post-header {
+/* 朋友圈布局 */
+.moments-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 16rpx;
+}
+
+.user-avatar { 
+  width: 88rpx; 
+  height: 88rpx; 
+  border-radius: 12rpx; 
+  background: #ccc; 
+  display: flex; 
+  align-items: center; 
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.avatar-placeholder {
+  width: 100%; 
+  height: 100%; 
+  color: #fff;
+  font-size: 32rpx;
+  font-weight: bold;
   display: flex;
   align-items: center;
-  margin-bottom: 16rpx;
+  justify-content: center;
 }
 
-.user-avatar {
-  width: 60rpx;
-  height: 60rpx;
-  border-radius: 50%;
-  margin-right: 16rpx;
-  overflow: hidden;
-  background: #f0f0f0;
-}
-
-.user-avatar image {
-  width: 100%;
-  height: 100%;
-}
-
-.user-info {
+/* 右侧内容区域 */
+.moments-content {
   flex: 1;
+  min-width: 0;
+  position: relative;
 }
 
-.username {
-  font-size: 32rpx;
-  font-weight: 600;
-  color: #333;
-  margin-bottom: 4rpx;
-}
-
-.post-time {
-  font-size: 24rpx;
-  color: #999;
-}
-
-.post-score {
-  font-size: 28rpx;
-  color: #666;
-  font-weight: 600;
-}
-
-/* 帖子内容 */
-.post-content {
-  margin-bottom: 16rpx;
-}
-
-.post-title {
-  font-size: 32rpx;
-  font-weight: 600;
-  color: #333;
-  margin-bottom: 12rpx;
+.username { 
+  font-size: 32rpx; 
+  font-weight: bold; 
+  color: #0b4b3f; 
+  margin-bottom: 8rpx; 
   line-height: 1.4;
 }
 
+/* 右上角时间显示 */
+.post-time-corner {
+  position: absolute;
+  top: 32rpx;
+  right: 32rpx;
+  font-size: 24rpx;
+  color: rgba(39, 37, 54, 0.56);
+  background: rgba(255, 255, 255, 0.8);
+  padding: 8rpx 16rpx;
+  border-radius: 12rpx;
+  backdrop-filter: blur(10rpx);
+}
+
+
+
+
+
+/* 朋友圈文本内容 */
 .post-text {
-  font-size: 28rpx;
-  color: #666;
+  font-size: 32rpx;
+  color: #333;
   line-height: 1.5;
   margin-bottom: 12rpx;
+  word-wrap: break-word;
+}
+
+/* 话题和标签 */
+.post-topics {
+  margin-bottom: 12rpx;
+}
+
+.topic-tag {
+  color: #0b4b3f;
+  font-size: 28rpx;
+  margin-right: 12rpx;
+}
+
+.post-mentions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8rpx;
+  margin: 8rpx 0;
+}
+
+.mention-tag {
+  padding: 4rpx 12rpx;
+  background: rgba(52, 199, 89, 0.1);
+  color: #34c759;
+  font-size: 22rpx;
+  border-radius: 12rpx;
+  border: 1rpx solid rgba(52, 199, 89, 0.3);
+}
+
+.post-location {
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+  margin: 8rpx 0;
+  padding: 6rpx 12rpx;
+  background: rgba(0, 122, 255, 0.1);
+  color: #007aff;
+  font-size: 22rpx;
+  border-radius: 12rpx;
+  border: 1rpx solid rgba(0, 122, 255, 0.3);
+  width: fit-content;
+}
+
+.location-icon {
+  font-size: 24rpx;
+}
+
+/* 朋友圈图片网格 */
+.moments-images {
+  margin-bottom: 12rpx;
+  position: relative;
+}
+
+.image-grid {
+  display: grid;
+  gap: 8rpx;
+  max-width: 400rpx;
+  margin-top: 12rpx;
+}
+
+/* 1张图片 - 大图显示 */
+.image-grid.image-count-1 {
+  grid-template-columns: 1fr;
+  max-width: 280rpx;
+}
+
+.image-grid.image-count-1 .moments-image {
+  height: 200rpx;
+}
+
+/* 2张图片 - 2列1行 */
+.image-grid.image-count-2 {
+  grid-template-columns: repeat(2, 1fr);
+  max-width: 320rpx;
+}
+
+.image-grid.image-count-2 .moments-image {
+  height: 150rpx;
+}
+
+/* 3张图片 - 3列1行 */
+.image-grid.image-count-3 {
+  grid-template-columns: repeat(3, 1fr);
+  max-width: 360rpx;
+}
+
+.image-grid.image-count-3 .moments-image {
+  height: 120rpx;
+}
+
+/* 4张图片 - 2x2网格 */
+.image-grid.image-count-4 {
+  grid-template-columns: repeat(2, 1fr);
+  max-width: 320rpx;
+}
+
+.image-grid.image-count-4 .moments-image {
+  height: 150rpx;
+}
+
+.moments-image {
+  width: 100%;
+  border-radius: 12rpx;
+  background: #f5f5f5;
+  position: relative;
+}
+
+/* 更多图片提示 */
+.more-images {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 12rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 28rpx;
+  font-weight: bold;
+  z-index: 1;
 }
 
 /* 检查表 */
@@ -179,27 +481,369 @@
   flex: 1;
 }
 
-/* 互动按钮 */
-.post-actions {
+/* 帖子卡片右上角时间 */
+.post-time-corner {
+  position: absolute;
+  top: 16rpx;
+  right: 16rpx;
+  font-size: 22rpx;
+  color: #999;
+  background: rgba(245, 245, 245, 0.9);
+  padding: 6rpx 12rpx;
+  border-radius: 20rpx;
+  backdrop-filter: blur(4rpx);
+  z-index: 2;
+}
+
+/* 朋友圈底部操作区域 - 居中版本 */
+.moments-footer-center {
+  margin-top: 16rpx;
+  padding-top: 12rpx;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.moments-actions-center {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8rpx 16rpx;
+  gap: 8rpx;
+  flex-wrap: nowrap;
+}
+
+.action-item-center {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6rpx;
+  padding: 8rpx 12rpx;
+  background: transparent;
+  border-radius: 12rpx;
+  transition: all 0.2s ease;
+  flex: 1;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.action-item-center:active {
+  transform: scale(0.95);
+  background: rgba(0,0,0,0.05);
+}
+
+.action-icon-center {
+  font-size: 32rpx;
+  color: #666;
+  transition: all 0.3s ease;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.action-text-center {
+  font-size: 24rpx;
+  color: #666;
+  line-height: 1;
+  margin-left: 4rpx;
+  flex-shrink: 0;
+}
+
+/* 保留原有的老样式作为备用 */
+.moments-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12rpx;
+  padding-top: 8rpx;
+}
+
+.post-time {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.moments-actions {
   display: flex;
   align-items: center;
-  gap: 32rpx;
-  padding-top: 16rpx;
-  border-top: 1rpx solid #f0f0f0;
+  gap: 16rpx;
 }
 
 .action-item {
   display: flex;
+  flex-direction: row;
   align-items: center;
-  gap: 8rpx;
+  gap: 4rpx;
+  padding: 4rpx 8rpx;
+  background: transparent;
+  transition: all 0.2s ease;
+}
+
+.action-item:active {
+  transform: scale(0.95);
+  background: rgba(0,0,0,0.05);
+}
+
+/* 新版按钮的点赞状态 */
+.action-item-center .action-icon-center.liked {
+  color: #ff2442;
+  animation: heartBeat 0.6s ease-in-out;
+}
+
+.action-item-center:has(.action-icon-center.liked) .action-text-center {
+  color: #ff2442;
+  font-weight: 600;
+}
+
+/* 新版按钮的收藏状态 */
+.action-item-center .action-icon-center.favorited {
+  color: #ffa726;
+  animation: starTwinkle 0.5s ease-in-out;
+}
+
+.action-item-center:has(.action-icon-center.favorited) .action-text-center {
+  color: #ffa726;
+  font-weight: 600;
+}
+
+/* 原版按钮的点赞状态 */
+.action-item.liked .action-icon {
+  color: #ff2442;
+  animation: heartBeat 0.6s ease-in-out;
+}
+
+.action-item.liked .action-count {
+  color: #ff2442;
+  font-weight: 600;
+}
+
+/* 原版按钮的收藏状态 */
+.action-item.favorited .action-icon {
+  color: #ffa726;
+  animation: starTwinkle 0.5s ease-in-out;
+}
+
+.action-item.favorited .action-count {
+  color: #ffa726;
+  font-weight: 600;
 }
 
 .action-icon {
   font-size: 28rpx;
   color: #999;
+  transition: all 0.3s ease;
+  line-height: 1;
 }
 
 .action-count {
   font-size: 24rpx;
   color: #999;
+  font-weight: 400;
+  line-height: 1;
+}
+
+/* 动画效果 */
+@keyframes heartBeat {
+  0% { transform: scale(1); }
+  25% { transform: scale(1.2); }
+  50% { transform: scale(1); }
+  75% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+@keyframes starTwinkle {
+  0% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(1.2) rotate(10deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+/* 悬停效果 */
+.action-item:hover .action-icon {
+  color: #666;
+  transform: scale(1.1);
+}
+
+/* 评论显示样式（不可点击） */
+.comment-display {
+  opacity: 0.7;
+  cursor: default;
+}
+
+.comment-display:hover .action-icon {
+  color: #8a8a8a !important;
+  transform: none !important;
+}
+
+/* 排行榜弹窗 */
+.ranking-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+
+.ranking-content {
+  background: rgb(245, 243, 236);
+  width: 80%;
+  max-height: 70%;
+  border-radius: 12rpx;
+  overflow: hidden;
+}
+
+.ranking-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx;
+  background: rgb(182, 151, 106);
+  color: white;
+}
+
+.ranking-title {
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+.close-btn {
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  color: white;
+}
+
+.ranking-list {
+  padding: 24rpx;
+  max-height: 600rpx;
+  overflow-y: auto;
+}
+
+.ranking-item {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid rgba(121,121,121,0.2);
+}
+
+.ranking-item:last-child {
+  border-bottom: none;
+}
+
+.rank-number {
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 50%;
+  background: rgb(131, 98, 67);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  font-weight: 600;
+}
+
+.rank-avatar {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 50%;
+  background: rgb(204, 204, 204);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 24rpx;
+  font-weight: 600;
+}
+
+.rank-info {
+  flex: 1;
+}
+
+.rank-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: rgb(131, 98, 67);
+  margin-bottom: 4rpx;
+}
+
+.rank-score {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.no-ranking {
+  text-align: center;
+  padding: 60rpx 0;
+  color: #999;
+  font-size: 28rpx;
+}
+
+.ranking-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60rpx 0;
+  gap: 16rpx;
+}
+
+.ranking-loading .loading-spinner {
+  width: 40rpx;
+  height: 40rpx;
+  border: 3rpx solid #f3f3f3;
+  border-top: 3rpx solid rgb(182, 151, 106);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.ranking-loading text {
+  color: #666;
+  font-size: 24rpx;
+}
+
+/* 回到顶部按钮 */
+.back-to-top {
+  position: fixed;
+  right: 30rpx;
+  bottom: 120rpx;
+  width: 80rpx;
+  height: 80rpx;
+  background: rgba(11, 75, 63, 0.9);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.2);
+  z-index: 1000;
+  animation: fadeInUp 0.3s ease-out;
+}
+
+.back-to-top:active {
+  transform: scale(0.95);
+  background: rgba(11, 75, 63, 1);
+}
+
+.back-to-top-icon {
+  color: white;
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

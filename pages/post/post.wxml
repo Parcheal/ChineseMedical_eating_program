@@ -1,0 +1,114 @@
+<!--pages/post/post.wxml-->
+<view class="post-container">
+  <!-- 主要内容区域 -->
+  <view class="content-area">
+    <!-- 图片上传区域 - 顶部显示 -->
+    <view class="image-upload-section">
+      <view class="image-grid">
+        <!-- 已上传的图片 -->
+        <view 
+          wx:for="{{images}}" 
+          wx:key="index"
+          class="image-item"
+          bindtap="previewImage"
+          data-index="{{index}}"
+        >
+          <image src="{{item.path}}" mode="aspectFill" class="uploaded-image"></image>
+          <view class="delete-btn" bindtap="deleteImage" data-index="{{index}}">
+            <text class="delete-icon">×</text>
+          </view>
+        </view>
+        
+        <!-- 添加图片按钮 -->
+        <view class="add-image-item" bindtap="addImage" wx:if="{{images.length < 9}}">
+          <view class="add-icon-container">
+            <text class="add-icon">+</text>
+            <text class="add-text">添加图片</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 标题输入 -->
+    <view class="title-section">
+      <textarea 
+        class="title-input" 
+        placeholder="添加标题，让更多人看到..." 
+        value="{{title}}" 
+        bindinput="onTitleInput"
+        maxlength="50"
+        placeholder-class="title-placeholder"
+        auto-height
+      ></textarea>
+      <text class="char-count">{{title.length}}/50</text>
+    </view>
+
+    <!-- 正文输入 -->
+    <view class="content-input-area">
+      <textarea 
+        class="content-input"
+        placeholder="分享你的想法和经验..."
+        value="{{content}}"
+        bindinput="onContentInput"
+        maxlength="2000"
+        auto-height
+        placeholder-class="content-placeholder"
+      ></textarea>
+      <text class="content-char-count">{{content.length}}/2000</text>
+    </view>
+
+    <!-- 标签和@用户区域 -->
+    <view class="tags-area" wx:if="{{topics.length > 0 || mentions.length > 0}}">
+      <!-- 话题标签 -->
+      <view wx:for="{{topics}}" wx:key="index" class="tag-item topic-tag">
+        <text>{{item}}</text>
+        <view class="delete-tag" bindtap="deleteTopic" data-index="{{index}}">×</view>
+      </view>
+      
+      <!-- @用户 -->
+      <view wx:for="{{mentions}}" wx:key="index" class="tag-item mention-tag">
+        <text>{{item}}</text>
+        <view class="delete-tag" bindtap="deleteMention" data-index="{{index}}">×</view>
+      </view>
+    </view>
+
+    <!-- 位置信息 -->
+    <view class="location-area" wx:if="{{location}}">
+      <view class="location-item">
+        <text class="location-icon">📍</text>
+        <text class="location-text">{{location}}</text>
+        <view class="delete-location" bindtap="deleteLocation">×</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部工具栏 -->
+  <view class="bottom-toolbar">
+    <!-- 功能按钮组 -->
+    <view class="tool-section">
+      <view class="tool-item" bindtap="addTopic">
+        <view class="tool-icon">#</view>
+        <text class="tool-text">话题</text>
+      </view>
+      <view class="tool-item" bindtap="addMention">
+        <view class="tool-icon">@</view>
+        <text class="tool-text">好友</text>
+      </view>
+      <view class="tool-item" bindtap="addLocation">
+        <view class="tool-icon">📍</view>
+        <text class="tool-text">定位</text>
+      </view>
+    </view>
+
+    <!-- 发布按钮 -->
+    <view class="publish-section">
+      <button 
+        class="publish-btn {{isSubmitting ? 'submitting' : ''}}"
+        bindtap="publishPost"
+        disabled="{{isSubmitting}}"
+      >
+        {{isSubmitting ? '发布中...' : '发布'}}
+      </button>
+    </view>
+  </view>
+</view>

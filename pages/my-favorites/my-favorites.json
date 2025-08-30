@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "我的收藏",
+  "navigationBarBackgroundColor": "#0b4b3f",
+  "navigationBarTextStyle": "white",
+  "backgroundColor": "#f5f3ec",
+  "enablePullDownRefresh": true
+}

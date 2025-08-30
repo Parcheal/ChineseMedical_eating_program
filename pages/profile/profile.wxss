@@ -1,0 +1,360 @@
+/* 个人主页容器 */
+.profile-container {
+  background: linear-gradient(135deg, #f0f5f3 0%, #e8f2ee 100%);
+  min-height: 100vh;
+  padding-bottom: 40rpx;
+}
+
+/* 个人信息头部区域 */
+.profile-header {
+  background: linear-gradient(135deg, #083a2a 0%, #0b4b3f 100%);
+  padding: 40rpx 24rpx 60rpx;
+  position: relative;
+  box-shadow: 0 4rpx 20rpx rgba(8, 58, 42, 0.3);
+}
+
+
+
+.profile-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 24rpx;
+  margin-top: 20rpx;
+}
+
+.profile-avatar {
+  flex-shrink: 0;
+}
+
+.profile-avatar .avatar-placeholder {
+  width: 120rpx;
+  height: 120rpx;
+  background: rgba(255, 255, 255, 0.9);
+  color: #0b4b3f;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48rpx;
+  font-weight: bold;
+  box-shadow: 0 6rpx 20rpx rgba(0, 0, 0, 0.1);
+}
+
+.profile-details {
+  flex: 1;
+  color: #fff;
+}
+
+.profile-name {
+  font-size: 44rpx;
+  font-weight: bold;
+  margin-bottom: 16rpx;
+  text-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.3);
+}
+
+.profile-meta {
+  margin-bottom: 24rpx;
+}
+
+.profile-stats {
+  font-size: 28rpx;
+  opacity: 0.9;
+}
+
+.edit-profile-btn {
+  background: rgba(255, 255, 255, 0.2);
+  border: 2rpx solid rgba(255, 255, 255, 0.5);
+  border-radius: 24rpx;
+  padding: 12rpx 24rpx;
+  font-size: 28rpx;
+  text-align: center;
+  backdrop-filter: blur(10rpx);
+  transition: all 0.3s ease;
+  max-width: 200rpx;
+}
+
+.edit-profile-btn:active {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(0.98);
+}
+
+/* 帖子区域 */
+.posts-section {
+  padding: 0 24rpx;
+  margin-top: -20rpx;
+  position: relative;
+  z-index: 5;
+}
+
+.section-title {
+  background: #fff;
+  border-radius: 16rpx 16rpx 0 0;
+  padding: 32rpx 24rpx 20rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #8B7355;
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  box-shadow: 0 -4rpx 20rpx rgba(139, 115, 85, 0.1);
+}
+
+.post-count {
+  font-size: 28rpx;
+  color: #999;
+  font-weight: normal;
+}
+
+/* 帖子项样式（复用论坛页面样式） */
+.post-item {
+  background: #fff;
+  border-radius: 0;
+  padding: 32rpx 24rpx;
+  margin: 0;
+  border-bottom: 1rpx solid #f0f0f0;
+  transition: background-color 0.2s;
+}
+
+.post-item:last-child {
+  border-bottom: none;
+  border-radius: 0 0 16rpx 16rpx;
+}
+
+.post-item:active {
+  background-color: #f0f5f3;
+}
+
+.post-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+
+.user-avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  overflow: hidden;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+
+.user-avatar .avatar-placeholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #083a2a, #0b4b3f);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+.user-info {
+  flex: 1;
+}
+
+.username {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 8rpx;
+}
+
+.post-time {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.post-content {
+  margin-bottom: 24rpx;
+}
+
+.post-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  line-height: 1.4;
+  margin-bottom: 16rpx;
+}
+
+.post-text {
+  font-size: 28rpx;
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 16rpx;
+  white-space: pre-wrap;
+}
+
+/* 话题标签 */
+.post-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-bottom: 16rpx;
+}
+
+.topic-tag {
+  background: #e8f2ee;
+  color: #0b4b3f;
+  padding: 8rpx 16rpx;
+  border-radius: 24rpx;
+  font-size: 24rpx;
+  font-weight: 500;
+}
+
+/* @用户标签 */
+.post-mentions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-bottom: 16rpx;
+}
+
+.mention-tag {
+  background: #fff2e8;
+  color: #ff6b35;
+  padding: 8rpx 16rpx;
+  border-radius: 24rpx;
+  font-size: 24rpx;
+  font-weight: 500;
+}
+
+/* 位置信息 */
+.post-location {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  margin-bottom: 16rpx;
+}
+
+.location-icon {
+  font-size: 24rpx;
+}
+
+.location-text {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* 图片网格 */
+.post-images {
+  margin-bottom: 16rpx;
+}
+
+.image-grid {
+  display: grid;
+  gap: 8rpx;
+  border-radius: 12rpx;
+  overflow: hidden;
+}
+
+.image-grid.single {
+  grid-template-columns: 1fr;
+  max-width: 400rpx;
+}
+
+.image-grid.double {
+  grid-template-columns: 1fr 1fr;
+}
+
+.image-grid.multiple {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.post-image {
+  width: 100%;
+  height: 200rpx;
+  background: #f5f5f5;
+  border-radius: 8rpx;
+  transition: transform 0.2s;
+}
+
+.post-image:active {
+  transform: scale(0.98);
+}
+
+.image-grid.single .post-image {
+  height: 300rpx;
+}
+
+/* 互动统计 */
+.post-actions {
+  border-top: 1rpx solid #f0f0f0;
+  padding-top: 20rpx;
+}
+
+.interaction-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 16rpx;
+}
+
+.action-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.action-item .action-icon {
+  font-size: 32rpx;
+  opacity: 0.6;
+}
+
+.action-item .action-text {
+  font-size: 24rpx;
+  color: #999;
+  text-align: center;
+}
+
+.comment-display {
+  pointer-events: none;
+}
+
+/* 空状态 */
+.empty-state {
+  background: #fff;
+  border-radius: 0 0 16rpx 16rpx;
+  padding: 80rpx 24rpx;
+  text-align: center;
+}
+
+.empty-icon {
+  font-size: 80rpx;
+  margin-bottom: 24rpx;
+  opacity: 0.5;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #999;
+  margin-bottom: 32rpx;
+}
+
+.empty-action {
+  background: linear-gradient(135deg, #083a2a, #0b4b3f);
+  color: #fff;
+  padding: 20rpx 40rpx;
+  border-radius: 32rpx;
+  font-size: 28rpx;
+  font-weight: bold;
+  display: inline-block;
+  box-shadow: 0 4rpx 16rpx rgba(139, 115, 85, 0.3);
+  transition: all 0.3s ease;
+}
+
+.empty-action:active {
+  transform: translateY(2rpx);
+  box-shadow: 0 2rpx 8rpx rgba(139, 115, 85, 0.4);
+}
+
+

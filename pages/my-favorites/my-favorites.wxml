@@ -1,0 +1,67 @@
+<!-- pages/my-favorites/my-favorites.wxml -->
+<view class="favorites-container">
+  <view class="header">
+    <text class="title">我的收藏</text>
+    <text class="count">共 {{favorites.length}} 篇</text>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading" wx:if="{{loading && favorites.length === 0}}">
+    <text>加载中...</text>
+  </view>
+
+  <!-- 收藏列表 -->
+  <view class="favorites-list" wx:elif="{{favorites.length > 0}}">
+    <view 
+      class="favorite-item" 
+      wx:for="{{favorites}}" 
+      wx:key="favoriteId"
+      bindtap="goToPost"
+      data-post-id="{{item.postId}}"
+    >
+      <view class="item-content">
+        <view class="post-info">
+          <view class="post-title">{{item.title}}</view>
+          <view class="post-preview">{{item.content}}</view>
+          <view class="post-meta">
+            <text class="author">{{item.authorName}}</text>
+            <text class="date">{{item.createdAt}}</text>
+            <text class="stats">{{item.likeCount}}赞 {{item.commentCount}}评论</text>
+          </view>
+          <view class="favorite-time">收藏于 {{item.favoriteTime}}</view>
+        </view>
+
+        <!-- 帖子缩略图 -->
+        <view class="post-image" wx:if="{{item.images.length > 0}}">
+          <image src="{{item.images[0]}}" mode="aspectFill"></image>
+        </view>
+      </view>
+
+      <!-- 操作按钮 -->
+      <view class="item-actions">
+        <button 
+          class="remove-btn" 
+          catchtap="removeFavorite"
+          data-favorite-id="{{item.favoriteId}}"
+          data-index="{{index}}"
+          size="mini"
+        >
+          取消收藏
+        </button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:else>
+    <view class="empty-icon">⭐</view>
+    <view class="empty-text">还没有收藏任何帖子</view>
+    <view class="empty-tip">去论坛看看有趣的内容吧</view>
+    <button class="go-forum-btn" bindtap="goToForum">去论坛逛逛</button>
+  </view>
+
+  <!-- 没有更多 -->
+  <view class="no-more" wx:if="{{favorites.length > 0 && noMore}}">
+    <text>没有更多了</text>
+  </view>
+</view>
